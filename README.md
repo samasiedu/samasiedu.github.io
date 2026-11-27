@@ -1,34 +1,35 @@
-# Samuel Asiedu — Personal Portfolio
+# Samuel Asiedu | Academic Portfolio
 
-Personal academic and professional portfolio website built with HTML and CSS.
+Personal website of Samuel Asiedu, PhD student and Graduate Research Assistant in Geotechnical Engineering at the University of New Hampshire.
 
-## Live Site
-[samasiedu.github.io](https://samasiedu.github.io)
+**Live site:** [samasiedu.github.io](https://samasiedu.github.io)
 
 ## About
-This site showcases my background in geotechnical engineering, including my research 
-experience at KNUST's Advanced Soil Testing and Training Unit, technical skills, 
-field and laboratory work, and selected projects.
 
-## Built With
-- HTML5 & CSS3
-- Vanilla JavaScript
-- Google Fonts (Cormorant Garamond, Outfit, JetBrains Mono)
-- Formspree (contact form)
-- Hosted on GitHub Pages
+The site presents my research on the bearing capacity and reliability of driven pile foundations, along with earlier field, laboratory and probabilistic work at KNUST's Advanced Soil Testing and Training Unit in Ghana.
 
 ## Sections
-- Hero
-- Metrics
-- About
-- Research Areas
-- Technical Skills
-- Education
-- Projects & Experience
-- Photo Gallery
-- Contact
+
+- Research: current PhD focus and broader research areas
+- Experience and education
+- Projects, filterable by research, field and outreach
+- Technical skills
+- Field and classroom photo gallery
+- Contact form
+
+## Built with
+
+- A single `index.html` (HTML, CSS and vanilla JavaScript, no build step)
+- Google Fonts: Newsreader, Inter, IBM Plex Mono
+- Formspree for the contact form
+- GitHub Pages for hosting
+
+## Updating the site
+
+Edit `index.html` directly on GitHub and commit. Changes go live within a minute or two. Images (`photo.jpeg`, `field1.jpg` to `field3.jpg`) sit in the repository root.
 
 ## Contact
-**Email:** samuelasiedu.ce@gmail.com 
-**LinkedIn:** linkedin.com/in/slasiedu 
-**YouTube:** Learn with SASIEDU
+
+- Email: samuelasiedu.ce@gmail.com
+- LinkedIn: [linkedin.com/in/slasiedu](https://www.linkedin.com/in/slasiedu)
+- YouTube: [SASIEDU](https://youtube.com/@SASIEDU)

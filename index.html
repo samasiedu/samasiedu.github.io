@@ -3,1077 +3,954 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samuel Asiedu | Graduate Research Assistant @ UNH</title>
+  <title>Samuel Asiedu | Geotechnical Engineering</title>
+  <meta name="description" content="Samuel Asiedu, PhD student and Graduate Research Assistant in Geotechnical Engineering at the University of New Hampshire. Driven pile capacity, reliability analysis, geophysics and data-driven methods." />
+  <meta property="og:title" content="Samuel Asiedu | Geotechnical Engineering" />
+  <meta property="og:description" content="PhD research on driven pile capacity, reliability, and data-driven geotechnical methods at the University of New Hampshire." />
+  <meta property="og:image" content="https://samasiedu.github.io/photo.jpeg" />
+  <meta property="og:url" content="https://samasiedu.github.io" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1b2d'/%3E%3Crect x='0' y='44' width='64' height='6' fill='%23a16207'/%3E%3Crect x='0' y='50' width='64' height='6' fill='%230e7490'/%3E%3Ctext x='32' y='37' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23f6f7f9' text-anchor='middle'%3ESA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
+    /* ============ THEME TOKENS ============ */
     :root {
-      --bg:       #0b1120;
-      --bg2:      #101828;
-      --bg3:      #162033;
-      --surface:  #1a2540;
-      --border:   rgba(99,140,190,0.15);
-      --teal:     #2dd4bf;
-      --teal2:    #14b8a6;
-      --sky:      #38bdf8;
-      --slate:    #94a3b8;
-      --white:    #f0f6ff;
-      --dim:      #64748b;
-      --card:     rgba(26,37,64,0.7);
+      --bg: #f6f7f9;
+      --bg-alt: #eceff3;
+      --surface: #ffffff;
+      --ink: #0f1b2d;
+      --text: #334155;
+      --muted: #64748b;
+      --line: #d9dee6;
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, 0.10);
+      --earth: #a16207;
+      --shadow: 0 1px 2px rgba(15, 27, 45, 0.04), 0 8px 24px rgba(15, 27, 45, 0.06);
+      --s1: #e7dccb; --s2: #d4c2a4; --s3: #b89b70; --s4: #8a6d47; --s5: #5b4630;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1420; --bg-alt: #111a29; --surface: #152033;
+        --ink: #eef2f7; --text: #c3ccd8; --muted: #8b98aa; --line: #243146;
+        --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.12); --earth: #d6a35c;
+        --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+        --s1: #2a3547; --s2: #34405a; --s3: #4b5a72; --s4: #6b5a43; --s5: #8a6d47;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0d1420; --bg-alt: #111a29; --surface: #152033;
+      --ink: #eef2f7; --text: #c3ccd8; --muted: #8b98aa; --line: #243146;
+      --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.12); --earth: #d6a35c;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+      --s1: #2a3547; --s2: #34405a; --s3: #4b5a72; --s4: #6b5a43; --s5: #8a6d47;
     }
 
+    /* ============ BASE ============ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
-      color: var(--white);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
       overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
     }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+    h1, h2, h3, h4 { font-family: 'Newsreader', Georgia, serif; color: var(--ink); font-weight: 600; line-height: 1.2; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 6rem 0; }
+    .alt { background: var(--bg-alt); }
 
-    /* subtle dot grid */
-    body::after {
-      content:'';
-      position:fixed; inset:0;
-      background-image: radial-gradient(rgba(45,212,191,0.06) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events:none;
-      z-index:0;
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.6rem;
     }
+    .section-title { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+    .section-head { margin-bottom: 3rem; max-width: 640px; }
+    .section-head p { margin-top: 0.8rem; color: var(--muted); }
 
-    /* ---- NAV ---- */
+    /* ============ NAV ============ */
     nav {
-      position:fixed; top:0; left:0; right:0; z-index:200;
-      display:flex; justify-content:space-between; align-items:center;
-      padding:1rem 3.5rem;
-      background: rgba(11,17,32,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      transition: box-shadow 0.3s;
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav-logo {
-      font-family:'Cormorant Garamond',serif;
-      font-size:1.3rem; font-weight:700;
-      color:var(--teal); letter-spacing:0.03em;
-      text-decoration:none;
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo {
+      font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.2rem;
+      color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
     }
-    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
     .nav-links a {
-      font-size:0.78rem; font-weight:500;
-      letter-spacing:0.12em; text-transform:uppercase;
-      color:var(--slate); text-decoration:none;
-      transition:color 0.2s;
+      font-size: 0.85rem; font-weight: 500; color: var(--muted);
+      text-decoration: none; transition: color 0.2s; position: relative;
     }
-    .nav-links a:hover { color:var(--teal); }
-
-    /* ---- HERO ---- */
-    #hero {
-      min-height:100vh;
-      display:grid; grid-template-columns:1fr 1fr;
-      padding-top:72px; position:relative; overflow:hidden; z-index:1;
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -6px;
+      height: 2px; background: var(--accent); border-radius: 2px;
     }
-
-    /* animated teal glow blob */
-    #hero::before {
-      content:'';
-      position:absolute; top:-200px; right:-100px;
-      width:700px; height:700px;
-      background: radial-gradient(ellipse, rgba(45,212,191,0.12) 0%, transparent 65%);
-      border-radius:50%;
-      animation: blobFloat 8s ease-in-out infinite;
-      pointer-events:none;
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.2s;
     }
-
-    @keyframes blobFloat {
-      0%,100% { transform:translateY(0) scale(1); }
-      50%      { transform:translateY(30px) scale(1.05); }
+    .icon-btn:hover { border-color: var(--accent); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .menu-btn { display: none; }
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .icon-sun { display: block; }
+      :root:not([data-theme="light"]) .icon-moon { display: none; }
     }
 
-    .hero-left {
-      display:flex; flex-direction:column; justify-content:center;
-      padding:5rem 3.5rem 5rem 5rem; position:relative; z-index:2;
+    /* ============ HERO ============ */
+    #hero { padding: 9rem 0 5rem; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4rem; align-items: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; color: var(--text);
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.6rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.18); }
+    .hero-name { font-size: clamp(2.8rem, 6vw, 4.6rem); font-weight: 700; letter-spacing: -0.01em; }
+    .hero-role { margin-top: 0.8rem; font-size: 1.15rem; color: var(--ink); font-weight: 500; }
+    .hero-desc { margin-top: 1.2rem; max-width: 560px; color: var(--text); }
+    .hero-cta { margin-top: 2.2rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.4rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+      font-family: inherit;
+    }
+    .btn-solid { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+    .btn-solid:hover { transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-social { margin-top: 2rem; display: flex; gap: 1.2rem; font-size: 0.85rem; }
+    .hero-social a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .hero-social a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .portrait-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden; max-width: 380px; justify-self: end; width: 100%;
+    }
+    .portrait-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #fff; }
+    .strata { display: flex; flex-direction: column; }
+    .strata span { height: 7px; }
+    .strata span:nth-child(1) { background: var(--s1); }
+    .strata span:nth-child(2) { background: var(--s2); }
+    .strata span:nth-child(3) { background: var(--s3); }
+    .strata span:nth-child(4) { background: var(--s4); }
+    .strata span:nth-child(5) { background: var(--s5); }
+    .portrait-meta { padding: 1.1rem 1.3rem; display: grid; gap: 0.45rem; font-size: 0.85rem; }
+    .portrait-meta div { display: flex; justify-content: space-between; gap: 1rem; }
+    .portrait-meta dt { color: var(--muted); }
+    .portrait-meta dd { color: var(--ink); font-weight: 500; text-align: right; }
+
+    /* ============ METRICS ============ */
+    #metrics { padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 2.2rem 1.5rem; text-align: center; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: none; }
+    .metric-num { font-family: 'Newsreader', serif; font-size: 2.8rem; font-weight: 700; color: var(--ink); line-height: 1; }
+    .metric-num small { font-size: 1.2rem; color: var(--accent); margin-left: 2px; }
+    .metric-label { margin-top: 0.6rem; font-size: 0.88rem; color: var(--text); }
+    .metric-sub { margin-top: 0.25rem; font-size: 0.72rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+    /* ============ ABOUT ============ */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; }
+    .about-body p + p { margin-top: 1.1rem; }
+    .about-body strong { color: var(--ink); font-weight: 600; }
+    .quote {
+      margin-top: 2rem; padding: 1.2rem 1.4rem; border-left: 3px solid var(--earth);
+      background: var(--surface); border-radius: 0 10px 10px 0;
+      font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--ink); font-style: italic;
     }
 
-    .hero-tag {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;
-      color:var(--teal); margin-bottom:1.4rem;
-      opacity:0; animation:fadeUp 0.7s 0.2s forwards;
+    /* ============ RESEARCH ============ */
+    .feature {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 2.2rem; box-shadow: var(--shadow); margin-bottom: 1.5rem;
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem;
     }
-    .hero-name {
-      font-family:'Cormorant Garamond',serif;
-      font-size:clamp(3.2rem,5.5vw,6rem);
-      font-weight:700; line-height:1.03; color:var(--white);
-      opacity:0; animation:fadeUp 0.7s 0.35s forwards;
+    .badge {
+      display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+      background: var(--accent-soft); padding: 0.25rem 0.6rem; border-radius: 4px; margin-bottom: 0.9rem;
     }
-    .hero-name span {
-      background: linear-gradient(135deg, var(--teal), var(--sky));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    .feature h3 { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .feature p { color: var(--text); }
+    .feature .advisors { margin-top: 1rem; font-size: 0.88rem; color: var(--muted); }
+    .q-list { list-style: none; display: grid; gap: 0.7rem; }
+    .q-list li {
+      display: grid; grid-template-columns: 28px 1fr; gap: 0.6rem; align-items: start;
+      font-size: 0.92rem; color: var(--text);
     }
-    .hero-desc {
-      margin-top:1.6rem; font-size:1rem; line-height:1.8;
-      color:var(--slate); max-width:460px; font-weight:300;
-      opacity:0; animation:fadeUp 0.7s 0.5s forwards;
+    .q-list li span {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--accent);
+      border: 1px solid var(--line); border-radius: 4px; text-align: center; padding: 0.1rem 0;
     }
-    .hero-links {
-      margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;
-      opacity:0; animation:fadeUp 0.7s 0.65s forwards;
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.8rem; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
-    .btn-primary {
-      padding:0.7rem 1.8rem;
-      background: linear-gradient(135deg,var(--teal),var(--sky));
-      color:#0b1120; font-weight:600; font-size:0.85rem;
-      border:none; cursor:pointer; text-decoration:none;
-      letter-spacing:0.04em; transition:opacity 0.2s, transform 0.2s;
-      display:inline-block;
-    }
-    .btn-primary:hover { opacity:0.88; transform:translateY(-2px); }
-    .btn-outline {
-      padding:0.7rem 1.8rem;
-      background:transparent; color:var(--white);
-      border:1.5px solid var(--border);
-      font-size:0.85rem; font-weight:500; letter-spacing:0.04em;
-      cursor:pointer; text-decoration:none;
-      transition:border-color 0.2s,color 0.2s,transform 0.2s;
-      display:inline-block;
-    }
-    .btn-outline:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-2px); }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+    .card-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+    .card p { font-size: 0.92rem; }
 
-    /* hero mini stats row */
-    .hero-mini-stats {
-      margin-top:3rem; display:flex; gap:2.5rem;
-      opacity:0; animation:fadeUp 0.7s 0.8s forwards;
+    /* ============ EXPERIENCE / EDUCATION TIMELINE ============ */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .col-title { font-size: 1.35rem; margin-bottom: 1.8rem; display: flex; align-items: center; gap: 0.6rem; }
+    .timeline { position: relative; padding-left: 1.6rem; border-left: 1px solid var(--line); }
+    .tl { position: relative; padding-bottom: 2.2rem; }
+    .tl:last-child { padding-bottom: 0; }
+    .tl::before {
+      content: ''; position: absolute; left: calc(-1.6rem - 6px); top: 0.45rem;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg-alt); border: 2px solid var(--accent);
     }
-    .hms-item { display:flex; flex-direction:column; gap:0.2rem; }
-    .hms-num {
-      font-family:'Cormorant Garamond',serif;
-      font-size:2rem; font-weight:700;
-      background:linear-gradient(135deg,var(--teal),var(--sky));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    }
-    .hms-label { font-size:0.72rem; color:var(--dim); letter-spacing:0.08em; text-transform:uppercase; }
+    .tl.current::before { background: var(--accent); }
+    .tl-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--accent); }
+    .tl h4 { font-size: 1.15rem; margin-top: 0.2rem; }
+    .tl-org { font-size: 0.9rem; color: var(--ink); font-weight: 500; margin-top: 0.15rem; }
+    .tl-detail { font-size: 0.9rem; color: var(--text); margin-top: 0.5rem; }
+    .tl-detail ul { margin: 0.4rem 0 0 1.1rem; }
 
-    .hero-right {
-      position:relative; overflow:hidden;
-      display:flex; align-items:center; justify-content:center;
+    /* ============ PROJECTS ============ */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .chip {
+      font-size: 0.82rem; font-weight: 500; padding: 0.4rem 0.95rem; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      cursor: pointer; font-family: inherit; transition: all 0.2s;
     }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .proj {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.7rem; display: flex; flex-direction: column; gap: 0.6rem;
+      transition: transform 0.25s, border-color 0.25s, opacity 0.3s;
+    }
+    .proj:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .proj.hidden { display: none; }
+    .proj-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .proj-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: var(--muted); }
+    .tag {
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 4px;
+      color: var(--accent); background: var(--accent-soft);
+    }
+    .tag.earth { color: var(--earth); background: color-mix(in srgb, var(--earth) 12%, transparent); }
+    .proj h3 { font-size: 1.2rem; }
+    .proj p { font-size: 0.9rem; }
+    .proj-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.6rem; }
+    .proj-tools span { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.45rem; }
 
-    /* Photo / placeholder */
-    .hero-photo {
-      width:100%; height:100%;
-      object-fit:cover; object-position:top center;
-      opacity:0; animation:fadeIn 1.2s 0.5s forwards;
-      filter:contrast(1.05) brightness(0.92);
-    }
-    .hero-placeholder {
-      width:100%; height:100%;
-      display:flex; align-items:center; justify-content:center;
-      background: linear-gradient(160deg,var(--bg2),var(--bg3));
-    }
-    .initials-bg {
-      font-family:'Cormorant Garamond',serif;
-      font-size:12rem; font-weight:700;
-      color:rgba(45,212,191,0.07);
-      letter-spacing:-0.05em;
-      user-select:none;
-    }
+    /* ============ SKILLS ============ */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; }
+    .skill-box h3 { font-size: 1.1rem; margin-bottom: 1rem; }
+    .skill-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; }
+    .skill-row:last-child { border-bottom: none; }
+    .skill-row .lvl { display: flex; gap: 3px; }
+    .skill-row .lvl i { width: 14px; height: 5px; border-radius: 2px; background: var(--line); }
+    .skill-row .lvl i.on { background: var(--accent); }
+    .legend { margin-top: 1.5rem; font-size: 0.8rem; color: var(--muted); display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .legend .lvl { display: inline-flex; gap: 3px; margin-right: 0.4rem; vertical-align: middle; }
+    .legend .lvl i { width: 12px; height: 5px; border-radius: 2px; background: var(--line); }
+    .legend .lvl i.on { background: var(--accent); }
 
-    /* strata bands */
-    .hero-strata {
-      position:absolute; bottom:0; left:0; right:0;
-      display:flex; flex-direction:column; z-index:3;
+    /* ============ GALLERY ============ */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .shot {
+      position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in;
+      border: 1px solid var(--line); background: var(--surface); padding: 0;
     }
-    .sb { height:16px; }
-    .sb1 { background:#0e3460; }
-    .sb2 { background:#0d4a6b; }
-    .sb3 { background:#0d6b7a; }
-    .sb4 { background:#0f8a7a; }
-    .sb5 { background:rgba(45,212,191,0.4); }
-
-    /* ---- SECTION COMMONS ---- */
-    .section-wrap { max-width:1160px; margin:0 auto; padding:7rem 2.5rem; position:relative; z-index:1; }
-    .section-label {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase;
-      color:var(--teal); margin-bottom:0.6rem;
+    .shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.5s; }
+    .shot:hover img { transform: scale(1.05); }
+    .shot figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(10,15,25,0.82), transparent);
+      color: #fff; font-size: 0.85rem; text-align: left;
     }
-    .section-title {
-      font-family:'Cormorant Garamond',serif;
-      font-size:clamp(2rem,3.5vw,3rem); font-weight:700; color:var(--white);
+    .lightbox {
+      position: fixed; inset: 0; z-index: 300; background: rgba(8,12,20,0.92);
+      display: none; align-items: center; justify-content: center; flex-direction: column; padding: 1.5rem;
     }
-
-    /* ---- METRICS BAND ---- */
-    #metrics {
-      background:var(--bg2);
-      border-top:1px solid var(--border);
-      border-bottom:1px solid var(--border);
-      position:relative; z-index:1;
-    }
-    .metrics-inner {
-      max-width:1160px; margin:0 auto;
-      padding:3.5rem 2.5rem;
-      display:grid; grid-template-columns:repeat(4,1fr);
-      gap:1px; background:var(--border);
-    }
-    .metric-card {
-      background:var(--bg2);
-      padding:2rem 2rem;
-      display:flex; flex-direction:column; align-items:center;
-      text-align:center; gap:0.5rem;
-      transition:background 0.25s;
-    }
-    .metric-card:hover { background:var(--surface); }
-    .metric-num {
-      font-family:'Cormorant Garamond',serif;
-      font-size:3.2rem; font-weight:700; line-height:1;
-      background:linear-gradient(135deg,var(--teal),var(--sky));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    }
-    .metric-suffix {
-      font-size:1.4rem;
-      background:linear-gradient(135deg,var(--teal),var(--sky));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    }
-    .metric-label { font-size:0.8rem; color:var(--slate); font-weight:400; max-width:120px; line-height:1.4; }
-    .metric-sub { font-size:0.68rem; color:var(--dim); font-family:'JetBrains Mono',monospace; margin-top:0.2rem; }
-
-    /* ---- ABOUT ---- */
-    #about { background:var(--bg); }
-    .about-grid {
-      display:grid; grid-template-columns:1fr 1.6fr; gap:6rem; align-items:start;
-    }
-    .about-body p {
-      font-size:0.97rem; line-height:1.85; color:var(--slate); font-weight:300;
-      margin-bottom:1.1rem;
-    }
-    .about-body strong { color:var(--white); font-weight:500; }
-
-    /* skill proficiency bars */
-    .prof-bars { margin-top:2.5rem; }
-    .prof-bars h4 {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
-      color:var(--teal); margin-bottom:1.2rem;
-    }
-    .bar-row { margin-bottom:1rem; }
-    .bar-meta { display:flex; justify-content:space-between; margin-bottom:0.3rem; }
-    .bar-name { font-size:0.82rem; color:var(--white); }
-    .bar-pct  { font-size:0.78rem; color:var(--teal); font-family:'JetBrains Mono',monospace; }
-    .bar-track {
-      height:4px; background:var(--surface); border-radius:2px; overflow:hidden;
-    }
-    .bar-fill {
-      height:100%; border-radius:2px;
-      background:linear-gradient(90deg,var(--teal),var(--sky));
-      width:0; transition:width 1.2s cubic-bezier(0.4,0,0.2,1);
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 80vh; border-radius: 8px; }
+    .lightbox p { color: #e2e8f0; margin-top: 1rem; font-size: 0.9rem; text-align: center; }
+    .lightbox button {
+      position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: 1px solid #475569;
+      color: #fff; width: 40px; height: 40px; border-radius: 8px; font-size: 1.2rem; cursor: pointer;
     }
 
-    /* ---- RESEARCH ---- */
-    #research { background:var(--bg2); }
-    .research-grid {
-      margin-top:3rem;
-      display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
-      background:var(--border);
+    /* ============ CONTACT ============ */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-list { margin-top: 2rem; display: grid; gap: 0.2rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text);
+      transition: color 0.2s;
     }
-    .rc {
-      background:var(--bg2); padding:2.5rem;
-      transition:background 0.25s; position:relative; overflow:hidden;
-      cursor:default;
+    .contact-item:hover { color: var(--accent); }
+    .contact-item .ci {
+      width: 38px; height: 38px; border-radius: 8px; background: var(--surface);
+      border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+      color: var(--accent); flex-shrink: 0;
     }
-    .rc::after {
-      content:''; position:absolute;
-      bottom:0; left:0; right:0; height:2px;
-      background:linear-gradient(90deg,var(--teal),var(--sky));
-      transform:scaleX(0); transform-origin:left;
-      transition:transform 0.35s ease;
+    .contact-item .ci svg { width: 18px; height: 18px; }
+    .contact-item small { display: block; font-size: 0.72rem; color: var(--muted); }
+    form.contact-form {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 2rem; box-shadow: var(--shadow);
     }
-    .rc:hover { background:var(--surface); }
-    .rc:hover::after { transform:scaleX(1); }
-    .rc-num {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.65rem; color:var(--dim); letter-spacing:0.15em; margin-bottom:1rem;
+    .contact-form h3 { font-size: 1.3rem; margin-bottom: 1.3rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; }
+    .field input, .field textarea {
+      width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 0.92rem; outline: none; transition: border-color 0.2s;
     }
-    .rc h3 {
-      font-family:'Cormorant Garamond',serif;
-      font-size:1.3rem; font-weight:700; color:var(--white);
-      margin-bottom:0.8rem; line-height:1.3;
-    }
-    .rc p { font-size:0.88rem; line-height:1.72; color:var(--slate); font-weight:300; }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .form-status { margin-top: 0.9rem; font-size: 0.85rem; min-height: 1.2em; }
+    .form-status.ok { color: #16a34a; }
+    .form-status.err { color: #dc2626; }
 
-    /* ---- SKILLS ---- */
-    #skills { background:var(--bg); }
-    .skills-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; margin-top:3rem; align-items:start; }
+    /* ============ FOOTER ============ */
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; font-size: 0.82rem; color: var(--muted); }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; }
+    .to-top {
+      position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 90;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
 
-    /* radar chart placeholder replaced with radial skill cards */
-    .radial-grid {
-      display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;
-    }
-    .radial-card {
-      background:var(--surface); border:1px solid var(--border);
-      padding:1.2rem 1rem; text-align:center;
-      transition:border-color 0.25s, transform 0.25s;
-      cursor:default;
-    }
-    .radial-card:hover { border-color:var(--teal); transform:translateY(-3px); }
-
-    /* svg donut */
-    .donut-wrap { position:relative; width:72px; height:72px; margin:0 auto 0.7rem; }
-    .donut-wrap svg { transform:rotate(-90deg); }
-    .donut-track { fill:none; stroke:var(--bg2); stroke-width:6; }
-    .donut-fill  { fill:none; stroke-width:6; stroke-linecap:round;
-                   stroke: url(#tealGrad);
-                   stroke-dasharray:0 188; transition:stroke-dasharray 1.4s cubic-bezier(0.4,0,0.2,1); }
-    .donut-label {
-      position:absolute; inset:0;
-      display:flex; align-items:center; justify-content:center;
-      font-family:'JetBrains Mono',monospace; font-size:0.78rem;
-      color:var(--teal);
-    }
-    .radial-name { font-size:0.78rem; color:var(--white); font-weight:500; }
-    .radial-sub  { font-size:0.65rem; color:var(--dim); margin-top:0.2rem; }
-
-    .skill-tags-section {}
-    .stag-group { margin-bottom:1.8rem; }
-    .stag-group h4 {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
-      color:var(--teal); margin-bottom:0.8rem;
-      padding-bottom:0.4rem; border-bottom:1px solid var(--border);
-    }
-    .stag-wrap { display:flex; flex-wrap:wrap; gap:0.4rem; }
-    .stag {
-      font-size:0.75rem; padding:0.3rem 0.75rem;
-      background:var(--surface); color:var(--slate);
-      border:1px solid transparent;
-      transition:border-color 0.2s, color 0.2s;
-      cursor:default;
-    }
-    .stag:hover { border-color:var(--teal); color:var(--teal); }
-
-    /* ---- EDUCATION ---- */
-    #education { background:var(--bg2); }
-    .timeline { position:relative; padding-left:1.8rem; margin-top:3rem; }
-    .timeline::before {
-      content:''; position:absolute; left:0; top:0; bottom:0;
-      width:1px; background:var(--border);
-    }
-    .tl-item {
-      position:relative; padding:0 0 3rem 2.5rem;
-      opacity:0; transform:translateX(-16px);
-      transition:opacity 0.6s, transform 0.6s;
-    }
-    .tl-item.visible { opacity:1; transform:translateX(0); }
-    .tl-item::before {
-      content:''; position:absolute; left:-5px; top:6px;
-      width:10px; height:10px; border-radius:50%;
-      background:var(--teal); border:2px solid var(--bg2);
-    }
-    .tl-year {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.68rem; letter-spacing:0.15em; color:var(--teal); margin-bottom:0.4rem;
-    }
-    .tl-title {
-      font-family:'Cormorant Garamond',serif;
-      font-size:1.35rem; font-weight:700; color:var(--white);
-    }
-    .tl-inst { font-size:0.88rem; color:var(--sky); margin-top:0.3rem; }
-    .tl-detail { font-size:0.85rem; color:var(--slate); margin-top:0.6rem; line-height:1.65; font-weight:300; }
-
-    /* ---- PROJECTS ---- */
-    #projects { background:var(--bg); }
-    .proj-list { margin-top:3rem; border-top:1px solid var(--border); }
-    .proj-row {
-      display:grid; grid-template-columns:72px 1fr 110px;
-      align-items:center; gap:2rem;
-      padding:1.8rem 0; border-bottom:1px solid var(--border);
-      transition:background 0.2s; position:relative;
-    }
-    .proj-row:hover { background:rgba(45,212,191,0.04); }
-    .proj-year {
-      font-family:'JetBrains Mono',monospace;
-      font-size:0.7rem; color:var(--dim); letter-spacing:0.1em;
-    }
-    .proj-info h4 {
-      font-family:'Cormorant Garamond',serif;
-      font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:0.35rem;
-    }
-    .proj-info p { font-size:0.82rem; color:var(--slate); line-height:1.5; font-weight:300; }
-    .proj-tag {
-      font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;
-      color:var(--teal); background:rgba(45,212,191,0.1);
-      padding:0.28rem 0.65rem; text-align:center;
-      font-family:'JetBrains Mono',monospace; justify-self:end;
+    /* ============ MOTION ============ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card, .proj, .shot img, .btn { transition: none; }
     }
 
-    /* ---- CONTACT ---- */
-    #contact { background:var(--bg2); }
-    .contact-grid {
-      display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center;
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .two-col, .contact-grid, .feature { grid-template-columns: 1fr; gap: 2.5rem; }
+      .portrait-card { justify-self: start; max-width: 340px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(2) { border-right: none; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
     }
-    .contact-left p { margin-top:1rem; font-size:0.97rem; line-height:1.78; color:var(--slate); font-weight:300; }
-    .clinks { margin-top:2.5rem; display:flex; flex-direction:column; gap:0; }
-    .clink {
-      display:flex; align-items:center; gap:1rem;
-      text-decoration:none; color:var(--slate); font-size:0.88rem;
-      padding:1rem 0; border-bottom:1px solid var(--border);
-      transition:color 0.2s;
-    }
-    .clink:hover { color:var(--teal); }
-    .clink-icon {
-      width:34px; height:34px; background:var(--surface);
-      display:flex; align-items:center; justify-content:center;
-      font-size:0.82rem; flex-shrink:0; color:var(--teal);
-      font-family:'JetBrains Mono',monospace;
-    }
-
-    .contact-form { background:var(--surface); padding:2.5rem; border:1px solid var(--border); }
-    .contact-form h3 {
-      font-family:'Cormorant Garamond',serif;
-      font-size:1.4rem; color:var(--white); margin-bottom:1.5rem;
-    }
-    .ff { margin-bottom:1.1rem; }
-    .ff label {
-      display:block; font-family:'JetBrains Mono',monospace;
-      font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase;
-      color:var(--dim); margin-bottom:0.35rem;
-    }
-    .ff input, .ff textarea {
-      width:100%; background:var(--bg2); border:1px solid var(--border);
-      padding:0.7rem 1rem; font-family:'Outfit',sans-serif;
-      font-size:0.88rem; color:var(--white); outline:none;
-      transition:border-color 0.2s;
-    }
-    .ff input:focus, .ff textarea:focus { border-color:var(--teal); }
-    .ff textarea { min-height:90px; resize:vertical; }
-
-    /* ---- FOOTER ---- */
-    footer {
-      background:var(--bg); padding:2rem 3.5rem;
-      display:flex; justify-content:space-between; align-items:center;
-      border-top:1px solid var(--border); position:relative; z-index:1;
-    }
-    .f-name {
-      font-family:'Cormorant Garamond',serif;
-      font-size:1rem; color:var(--teal);
-    }
-    .f-copy { font-size:0.74rem; color:var(--dim); letter-spacing:0.06em; }
-
-    /* ---- ANIMATIONS ---- */
-    @keyframes fadeUp {
-      from { opacity:0; transform:translateY(22px); }
-      to   { opacity:1; transform:translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity:0; } to { opacity:1; }
-    }
-    .reveal {
-      opacity:0; transform:translateY(28px);
-      transition:opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-
-    /* ---- RESPONSIVE ---- */
-    @media(max-width:900px){
-      nav { padding:1rem 1.5rem; }
-      .nav-links { display:none; }
-      #hero { grid-template-columns:1fr; min-height:auto; }
-      .hero-left { padding:5.5rem 1.8rem 3rem; }
-      .hero-right { height:55vw; }
-      .hero-mini-stats { gap:1.5rem; }
-      .metrics-inner { grid-template-columns:repeat(2,1fr); }
-      .about-grid { grid-template-columns:1fr; gap:3rem; }
-      .research-grid { grid-template-columns:1fr; }
-      .skills-layout { grid-template-columns:1fr; gap:3rem; }
-      .radial-grid { grid-template-columns:repeat(3,1fr); }
-      .contact-grid { grid-template-columns:1fr; gap:3rem; }
-      .proj-row { grid-template-columns:1fr; gap:0.4rem; }
-      .proj-year { display:none; }
-      .section-wrap { padding:5rem 1.8rem; }
-      footer { flex-direction:column; gap:0.7rem; padding:1.8rem; text-align:center; }
+    @media (max-width: 760px) {
+      section { padding: 4.5rem 0; }
+      #hero { padding-top: 7rem; }
+      .menu-btn { display: inline-flex; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+      }
+      .nav-links.open { max-height: 420px; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 0.9rem 1.5rem; }
+      .nav-links a.active::after { display: none; }
+      .cards, .proj-grid, .skills-grid, .gallery { grid-template-columns: 1fr; }
+      .metric-num { font-size: 2.3rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- SVG gradient def (hidden, referenced by donut charts) -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2dd4bf"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-  </defs>
-</svg>
-
-<!-- NAV -->
-<nav id="main-nav">
-  <a href="#hero" class="nav-logo">SASIEDU</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-left">
-    <p class="hero-tag">Graduate Research Assistant &nbsp;/&nbsp; UNH, Durham, NH</p>
-    <h1 class="hero-name">Samuel<br><span>Asiedu</span></h1>
-    <p class="hero-desc">
-      Graduate Research Assistant in Geotechnical Engineering at the University of New Hampshire. 
-      I work at the intersection of geotechnical engineering, probabilistic analysis, and data-driven 
-      methods to quantify subsurface uncertainty and improve the reliability of geotechnical design.
-    </p>
-    <div class="hero-links">
-      <a href="#research" class="btn-primary">View Research</a>
-      <a href="mailto:samuelasiedu.ce@gmail.com" class="btn-outline">Get in Touch</a>
-    </div>
-    <div class="hero-mini-stats">
-      <div class="hms-item">
-        <span class="hms-num" data-count="3.84" data-decimals="2">0</span>
-        <span class="hms-label">GPA / 4.0</span>
-      </div>
-      <div class="hms-item">
-        <span class="hms-num" data-count="2+" data-decimals="0">0</span>
-        <span class="hms-label">Years Field Experience</span>
-      </div>
-    </div>
-  </div>
-  <div class="hero-right">
-    <img
-      class="hero-photo"
-      src="photo.jpeg"
-      alt="Samuel Asiedu"
-      onerror="this.style.display='none';document.querySelector('.hero-placeholder').style.display='flex';"
-    />
-    <div class="hero-placeholder" style="display:none;">
-      <span class="initials-bg">SA</span>
-    </div>
-    <div class="hero-strata">
-      <div class="sb sb1"></div>
-      <div class="sb sb2"></div>
-      <div class="sb sb3"></div>
-      <div class="sb sb4"></div>
-      <div class="sb sb5"></div>
-    </div>
-  </div>
-</section>
-
-<!-- METRICS BAND -->
-<section id="metrics">
-  <div class="metrics-inner">
-    <div class="metric-card reveal">
-      <div class="metric-num"><span data-count="308" data-decimals="0">0</span></div>
-      <div class="metric-label">Concrete specimens in BSc thesis</div>
-      <div class="metric-sub">8 OPC brands · 4 grades · 7 curing ages</div>
-    </div>
-    <div class="metric-card reveal">
-      <div class="metric-num"><span data-count="3.84" data-decimals="2">0</span><span class="metric-suffix">/4</span></div>
-      <div class="metric-label">Cumulative GPA — First Class Honours</div>
-      <div class="metric-sub">BSc Civil Engineering, KNUST</div>
-    </div>
-    <div class="metric-card reveal">
-      <div class="metric-num"><span data-count="2" data-decimals="0">0</span><span class="metric-suffix">+</span></div>
-      <div class="metric-label">Years of field & laboratory experience</div>
-      <div class="metric-sub">ERT · GPR · VES · DCPT · SPT · Triaxial</div>
-    </div>
-    <div class="metric-card reveal">
-      <div class="metric-num"><span data-count="5" data-decimals="0">0</span><span class="metric-suffix">+</span></div>
-      <div class="metric-label">Research & industry projects completed</div>
-      <div class="metric-sub">KNUST · Okity Geotechnical Services · China Geo-Engineering Corp.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-wrap">
-    <div class="about-grid">
-      <div class="reveal">
-        <p class="section-label">Background</p>
-        <h2 class="section-title">Who I am</h2>
-      </div>
-      <div>
-        <div class="about-body reveal">
-          <p>
-            I am a <strong>PhD student @ University of New Hampshire.</strong> I graduated with a <strong>First Class Honours BSc from KNUST</strong> (GPA 3.84/4.0),
-            where I served as a Research and Teaching Assistant under Prof. Frederick Owusu-Nimo at the Advanced Soil Testing and Training Unit. 
-            My work integrates geophysical techniques with geotechnical analysis to reduce subsurface uncertainty, improving design reliability.
-          </p>
-          <p>
-            My undergraduate thesis applied a <strong>Bayesian Belief Network</strong> to compressive strength
-            variability across 308 concrete specimens from eight cement brands, four grades, and seven curing ages, using the
-            <strong>pgmpy</strong> library in Python. This work shaped how I think about infrastructural problems: uncertainty is
-            not noise to suppress — it is information to quantify.
-          </p>
-          <p>
-            Beyond the thesis, I have worked on projects that required geophysics (Electrical Resistivity, GPR, Seismic ), lime-quarry
-            dust stabilisation of lateritic gravel under cyclic wetting and drying, and PLAXIS 2D numerical
-            modelling. I also run a YouTube channel,  <a href="https://youtube.com/@SASIEDU" target="_blank" rel="noopener noreferrer"><strong>SASIEDU</strong></a>, focused on
-            Geotechnical data visualisation for practicing engineers and students.
-          </p>
-        </div>
-        <div class="prof-bars reveal">
-          <h4>Core Proficiencies</h4>
-          <div class="bar-row">
-            <div class="bar-meta"><span class="bar-name">Probabilistic Methods & Bayesian Analysis</span><span class="bar-pct">75%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta"><span class="bar-name">Python (NumPy, Pandas, pgmpy, Matplotlib, Scikit-learn)</span><span class="bar-pct">85%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta"><span class="bar-name">Field Geophysics (ERT, GPR, Seismic)</span><span class="bar-pct">70%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-width="70"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta"><span class="bar-name">Numerical Modelling (PLAXIS 2D)</span><span class="bar-pct">50%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-width="50"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta"><span class="bar-name">Soil Testing & Laboratory Analysis</span><span class="bar-pct">80%</span></div>
-            <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section id="research">
-  <div class="section-wrap">
-    <div class="reveal">
-      <p class="section-label">Interests</p>
-      <h2 class="section-title">Research Areas</h2>
-    </div>
-    <div class="research-grid reveal">
-      <div class="rc">
-        <div class="rc-num">01</div>
-        <h3>Reliability Analysis in Foundation Engineering</h3>
-        <p>Applying Bayesian inference, Monte Carlo simulation, and first-order reliability methods to quantify uncertainty in driven pile bearing capacity and failure probability, with direct application to geotechnical design codes.</p>
-      </div>
-      <div class="rc">
-        <div class="rc-num">02</div>
-        <h3>AI & Machine Learning in Geotechnics</h3>
-        <p>Integrating machine learning pipelines and Bayesian networks into subsurface investigation workflows to reduce parametric uncertainty. Longer-term interest in generative and agentic AI for automated geotechnical analysis.</p>
-      </div>
-      <div class="rc">
-        <div class="rc-num">03</div>
-        <h3>Field Geophysics & Site Characterisation</h3>
-        <p>Hands-on experience with ERT (Wenner and dipole-dipole), GPR, seismic refraction, and VES. Focused on integrating non-invasive geophysical data with borehole records for more complete site models.</p>
-      </div>
-      <div class="rc">
-        <div class="rc-num">04</div>
-        <h3>Ground Improvement & Residual Soil Behaviour</h3>
-        <p>Experimental investigation of lime-quarry dust stabilised lateritic gravel under cyclic wetting and drying, assessing durability and strength recovery to inform low-cost pavement subgrade stabilisation in tropical environments.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-wrap">
-    <div class="reveal">
-      <p class="section-label">Toolbox</p>
-      <h2 class="section-title">Technical Skills</h2>
-    </div>
-    <div class="skills-layout">
-      <!-- Donut radials -->
-      <div class="radial-grid reveal">
-        <!-- Each card: pct = circumference fraction. circ = 2*pi*30 ≈ 188 -->
-        <div class="radial-card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 72 72" width="72" height="72">
-              <circle class="donut-track" cx="36" cy="36" r="30"/>
-              <circle class="donut-fill" cx="36" cy="36" r="30" data-pct="75"/>
-            </svg>
-            <div class="donut-label">75%</div>
-          </div>
-          <div class="radial-name">Bayesian Methods</div>
-          <div class="radial-sub">pgmpy · Inference</div>
-        </div>
-        <div class="radial-card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 72 72" width="72" height="72">
-              <circle class="donut-track" cx="36" cy="36" r="30"/>
-              <circle class="donut-fill" cx="36" cy="36" r="30" data-pct="85"/>
-            </svg>
-            <div class="donut-label">85%</div>
-          </div>
-          <div class="radial-name">Python</div>
-          <div class="radial-sub">NumPy · Pandas · ML</div>
-        </div>
-        <div class="radial-card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 72 72" width="72" height="72">
-              <circle class="donut-track" cx="36" cy="36" r="30"/>
-              <circle class="donut-fill" cx="36" cy="36" r="30" data-pct="70"/>
-            </svg>
-            <div class="donut-label">70%</div>
-          </div>
-          <div class="radial-name">Field Geophysics</div>
-          <div class="radial-sub">ERT · GPR · VES</div>
-        </div>
-        <div class="radial-card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 72 72" width="72" height="72">
-              <circle class="donut-track" cx="36" cy="36" r="30"/>
-              <circle class="donut-fill" cx="36" cy="36" r="30" data-pct="50"/>
-            </svg>
-            <div class="donut-label">50%</div>
-          </div>
-          <div class="radial-name">PLAXIS 2D</div>
-          <div class="radial-sub">FEM · Stability</div>
-        </div>
-        <div class="radial-card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 72 72" width="72" height="72">
-              <circle class="donut-track" cx="36" cy="36" r="30"/>
-              <circle class="donut-fill" cx="36" cy="36" r="30" data-pct="80"/>
-            </svg>
-            <div class="donut-label">80%</div>
-          </div>
-          <div class="radial-name">Lab Testing</div>
-          <div class="radial-sub">SPT · Triaxial · Atterberg</div>
-        </div>
-        <div class="radial-card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 72 72" width="72" height="72">
-              <circle class="donut-track" cx="36" cy="36" r="30"/>
-              <circle class="donut-fill" cx="36" cy="36" r="30" data-pct="78"/>
-            </svg>
-            <div class="donut-label">78%</div>
-          </div>
-          <div class="radial-name">Data Visualisation</div>
-          <div class="radial-sub">OriginLab · Python . Power BI · QGIS</div>
-        </div>
-      </div>
-
-      <!-- Tag groups -->
-      <div class="skill-tags-section reveal">
-        <div class="stag-group">
-          <h4>Programming</h4>
-          <div class="stag-wrap">
-            <span class="stag">Python</span><span class="stag">pgmpy</span>
-            <span class="stag">NumPy</span><span class="stag">Pandas</span>
-            <span class="stag">Matplotlib</span><span class="stag">Scikit-learn</span>
-          </div>
-        </div>
-        <div class="stag-group">
-          <h4>Geotechnical Software</h4>
-          <div class="stag-wrap">
-            <span class="stag">PLAXIS 2D</span><span class="stag">OriginLab</span>
-            <span class="stag">QGIS</span><span class="stag">Power BI</span>
-            <span class="stag">AutoCAD</span>
-          </div>
-        </div>
-        <div class="stag-group">
-          <h4>Field & Lab Methods</h4>
-          <div class="stag-wrap">
-            <span class="stag">Electrical Resistivity</span><span class="stag">GPR</span>
-            <span class="stag">Seismic Refraction</span><span class="stag">VES</span>
-            <span class="stag">SPT (Cable Percussion)</span>
-            <span class="stag">Soil Classification</span>
-            <span class="stag">Atterberg Limits</span><span class="stag">Triaxial Testing</span>
-          </div>
-        </div>
-        <div class="stag-group">
-          <h4>Probabilistic Methods</h4>
-          <div class="stag-wrap">
-            <span class="stag">Bayesian Inference</span>
-            <span class="stag">Monte Carlo</span>
-            <span class="stag">FORM / FOSM</span>
-            <span class="stag">Reliability Index</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="section-wrap">
-    <div class="reveal">
-      <p class="section-label">Academic Path</p>
-      <h2 class="section-title">Education</h2>
-    </div>
-    <div class="timeline">
-
-      <div class="tl-item">
-        <div class="tl-year">2026 &rarr; Present</div>
-        <div class="tl-title">PhD in Geotechnical Engineering</div>
-        <div class="tl-inst">University of New Hampshire, Durham, NH</div>
-        <div class="tl-detail">
-          Focus on driven pile foundations and probabilistic reliability analysis.
-          Research will address bearing capacity uncertainty aimed at improving
-          foundation safety using statistical methods.
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-year">2021 &rarr; 2024</div>
-        <div class="tl-title">BSc in Civil Engineering &nbsp;&bull;&nbsp; First Class Honours</div>
-        <div class="tl-inst">Kwame Nkrumah University of Science and Technology (KNUST), Ghana</div>
-        <div class="tl-detail">
-          GPA: 3.84 / 4.0. Thesis: <em>Bayesian Belief Network modelling of compressive strength
-          variability across cement brands, grades, and curing ages</em> (308 specimens, 8 brands,
-          4 grades, 7 curing ages). Implemented with pgmpy in Python.
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-wrap">
-    <div class="reveal">
-      <p class="section-label">Selected Work</p>
-      <h2 class="section-title">Projects & Experience</h2>
-    </div>
-    <div class="proj-list reveal">
-      <div class="proj-row">
-        <span class="proj-year">2023–24</span>
-        <div class="proj-info">
-          <h4>Bayesian Belief Network for Concrete Strength Variability</h4>
-          <p>BSc Thesis — probabilistic modelling of compressive strength across 308 specimens using pgmpy. Delivered actionable insights on brand and curing-age effects.</p>
-        </div>
-        <span class="proj-tag">Thesis</span>
-      </div>
-      <div class="proj-row">
-        <span class="proj-year">2025</span>
-        <div class="proj-info">
-          <h4>Lime-Quarry Dust Stabilisation of Lateritic Gravel</h4>
-          <p>RA project under Dr. Frederick N. Charkley — cyclic wetting and drying experiments to assess durability and strength recovery of treated subgrade material.</p>
-          <p>Geotechnical Investigation for Proposed Salt Production</p>
-        </div>
-        <span class="proj-tag">Research</span>
-      </div>
-      <div class="proj-row">
-        <span class="proj-year">2023–present</span>
-        <div class="proj-info">
-          <h4>SASIEDU (YouTube Channel)</h4>
-          <p>Educational content on geotechnical data visualisation using OriginLab, Python, QGIS, and Power BI, aimed at students and practicing engineers.</p>
-        </div>
-        <span class="proj-tag">Outreach</span>
-      </div>
-      <div class="proj-row">
-        <span class="proj-year">2025–present</span>
-        <div class="proj-info">
-          <h4>Field Geophysics — ERT & GPR Surveys</h4>
-          <p>Site characterisation using Wenner and dipole-dipole ERT configurations alongside GPR and seismic refraction. Data processing and interpretation for subsurface profiling.</p>
-          <p>Accra Airport Runway Subsurface Mapping (GPR Survey)</p>
-          <p>Seismic Refraction Survey for Tunnel Feasibility Study in Kwabenya, Accra</p>
-        </div>
-        <span class="proj-tag">Field</span>
-      </div>
-      <div class="proj-row">
-        <span class="proj-year">2023</span>
-        <div class="proj-info">
-          <h4>China Geo-Engineering Corporation — Internship</h4>
-          <p>Practical exposure to large-scale ground investigation works, drilling operations, and site supervision on active construction projects.</p>
-        </div>
-        <span class="proj-tag">Industry</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTO GALLERY -->
-<section id="gallery">
-  <div class="section-wrap">
-    <div class="reveal">
-      <p class="section-label">Behind the Work</p>
-      <h2 class="section-title">In the Field</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem;" class="reveal">
-      <div style="overflow:hidden;aspect-ratio:4/3;background:var(--surface);">
-        <img src="field1.jpg" alt="Field work" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.05);transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
-      </div>
-      <div style="overflow:hidden;aspect-ratio:4/3;background:var(--surface);">
-        <img src="field2.jpg" alt="Lab work" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.05);transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
-      </div>
-      <div style="overflow:hidden;aspect-ratio:4/3;background:var(--surface);">
-        <img src="field3.jpg" alt="Research" style="width:100%;height:100%;object-fit:cover;filter:contrast(1.05);transition:transform 0.4s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
-      </div>
-    </div>
-  </div>
-</section>
-  
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-wrap">
-    <div class="contact-grid">
-      <div class="contact-left reveal">
-        <p class="section-label">Let's Talk</p>
-        <h2 class="section-title">Contact</h2>
-        <p>I am open to research collaborations and conversations about geotechnical engineering and data science. Reach me through any of the channels below.</p>
-        <div class="clinks">
-          <a href="mailto:samuelasiedu.ce@gmail.com" class="clink">
-            <span class="clink-icon">GMAIL</span>samuelasiedu.ce@gmail.com
-          </a>
-          <a href="https://www.linkedin.com/in/slasiedu" target="_blank" class="clink">
-            <span class="clink-icon">in</span>Samuel Asiedu
-          </a>
-          <a href="https://youtube.com/@SASIEDU" target="_blank" rel="noopener noreferrer" class="clink">
-            <span class="clink-icon">▶</span>SASIEDU
-          </a>
-          <a href="#" class="clink">
-            <span class="clink-icon">⬡</span>KNUST — Advanced Soil Testing & Training Unit
-          </a>
-        </div>
-      </div>
-      <div class="contact-form reveal">
-        <h3>Send a Message</h3>
-        <div class="ff">
-          <label>Your Name</label>
-          <input type="text" placeholder="Full name" />
-        </div>
-        <div class="ff">
-          <label>Email</label>
-          <input type="email" placeholder="your@email.com" />
-        </div>
-        <div class="ff">
-          <label>Message</label>
-          <textarea placeholder="What's on your mind?"></textarea>
-        </div>
-        <button class="btn-primary" style="width:100%"
-          onclick="submitForm(event)">
-          Send Message
+  <!-- ============ NAV ============ -->
+  <nav aria-label="Main">
+    <div class="wrap nav-inner">
+      <a href="#hero" class="logo">Samuel <span>Asiedu</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#gallery">Field</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
+  </nav>
+
+  <main>
+  <!-- ============ HERO ============ -->
+  <section id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status"><span class="dot"></span> PhD Student, University of New Hampshire</div>
+        <h1 class="hero-name">Samuel Asiedu</h1>
+        <p class="hero-role">Graduate Research Assistant in Geotechnical Engineering</p>
+        <p class="hero-desc">
+          I study how driven piles carry load and how confident we can be in that estimate.
+          My work combines static capacity analysis, reliability methods, and data-driven
+          models to make foundation design decisions that hold up under real subsurface uncertainty.
+        </p>
+        <div class="hero-cta">
+          <a href="#research" class="btn btn-solid">View research</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="hero-social">
+          <a href="https://www.linkedin.com/in/slasiedu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://youtube.com/@SASIEDU" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="mailto:samuelasiedu.ce@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <figure class="portrait-card">
+        <img src="photo.jpeg" alt="Portrait of Samuel Asiedu" width="600" height="600" />
+        <div class="strata" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <dl class="portrait-meta">
+          <div><dt>Based in</dt><dd>Durham, NH</dd></div>
+          <div><dt>Focus</dt><dd>Driven pile capacity &amp; reliability</dd></div>
+          <div><dt>Previously</dt><dd>KNUST, Ghana</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ METRICS ============ -->
+  <section id="metrics" aria-label="Key figures">
+    <div class="wrap metrics-grid">
+      <div class="metric reveal">
+        <div class="metric-num"><span data-count="308">308</span></div>
+        <div class="metric-label">Concrete specimens modelled in BSc thesis</div>
+        <div class="metric-sub">8 brands · 4 grades · 7 curing ages</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-num"><span data-count="3.84" data-decimals="2">3.84</span><small>/4</small></div>
+        <div class="metric-label">GPA, First Class Honours</div>
+        <div class="metric-sub">BSc Civil Engineering, KNUST</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-num"><span data-count="5">5</span><small>+</small></div>
+        <div class="metric-label">Research and field projects</div>
+        <div class="metric-sub">Ghana · USA</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-num"><span data-count="2">2</span><small>+</small></div>
+        <div class="metric-label">Years of field and laboratory work</div>
+        <div class="metric-sub">ERT · GPR · SPT · Triaxial</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">Field-trained, data-minded</h2>
+      </div>
+      <div class="about-body reveal">
+        <p>
+          I am a <strong>PhD student and Graduate Research Assistant at the University of New Hampshire</strong>,
+          working on the bearing capacity and reliability of driven pile foundations. Before UNH, I graduated
+          with <strong>First Class Honours in Civil Engineering from KNUST</strong> (GPA 3.84/4.0) and served as a
+          Research and Teaching Assistant at the Advanced Soil Testing and Training Unit under Prof. Frederick Owusu-Nimo.
+        </p>
+        <p>
+          My undergraduate thesis used a <strong>Bayesian Belief Network</strong> to model compressive strength
+          variability across 308 concrete specimens from eight cement brands, four grades, and seven curing ages,
+          built with pgmpy in Python. That project set the direction for everything since.
+        </p>
+        <p>
+          Outside the thesis, I have logged boreholes beside cable percussion rigs, run resistivity, GPR and seismic
+          refraction surveys, tested lime and quarry dust stabilised lateritic gravel, and built PLAXIS 2D models.
+          I also share geotechnical data visualisation tutorials on my YouTube channel,
+          <a href="https://youtube.com/@SASIEDU" target="_blank" rel="noopener noreferrer">SASIEDU</a>.
+        </p>
+        <p class="quote">Uncertainty in the ground is not noise to suppress. It is information to quantify.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Research</p>
+        <h2 class="section-title">What I am working on</h2>
+        <p>Doctoral research at UNH, built on field, laboratory and probabilistic work from KNUST.</p>
+      </div>
+
+      <article class="feature reveal">
+        <div>
+          <span class="badge">Current PhD research</span>
+          <h3>Bearing capacity and reliability of driven piles</h3>
+          <p>
+            Static methods for pile capacity carry large and poorly quantified scatter. My research combines
+            conventional static analysis with reliability-based assessment and machine learning to predict
+            pile resistance and required length more consistently, and to state how confident that prediction is.
+          </p>
+          <p class="advisors">Advised by Dr. Philippe Kalmogo and Dr. Fei Han, University of New Hampshire</p>
+        </div>
+        <ul class="q-list">
+          <li><span>01</span>Prediction and assessment of pile bearing capacity</li>
+          <li><span>02</span>Static analysis of pile resistance and associated pile lengths</li>
+          <li><span>03</span>Reliability-based assessment of foundation performance</li>
+          <li><span>04</span>Machine learning and data-driven pile capacity prediction</li>
+          <li><span>05</span>Linking experimental, analytical and computational evidence</li>
+        </ul>
+      </article>
+
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-num">01</div>
+          <h3>Probabilistic methods in geotechnics</h3>
+          <p>Bayesian inference, Monte Carlo simulation and first-order reliability methods for quantifying parameter and model uncertainty in geotechnical design.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">02</div>
+          <h3>Machine learning for subsurface problems</h3>
+          <p>Bayesian networks and supervised learning pipelines that use site investigation and load test data to reduce parametric uncertainty.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">03</div>
+          <h3>Geophysics and site characterisation</h3>
+          <p>ERT (Wenner and dipole-dipole), GPR, seismic refraction and VES, integrated with borehole records to build more complete ground models.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">04</div>
+          <h3>Ground improvement in tropical soils</h3>
+          <p>Durability of lime and quarry dust stabilised lateritic gravel under cyclic wetting and drying, aimed at low-cost subgrade improvement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE & EDUCATION ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Path</p>
+        <h2 class="section-title">Experience and education</h2>
+      </div>
+      <div class="two-col">
+        <div class="reveal">
+          <h3 class="col-title">Experience</h3>
+          <div class="timeline">
+            <div class="tl current">
+              <div class="tl-date">2026 to present</div>
+              <h4>Graduate Research Assistant</h4>
+              <div class="tl-org">University of New Hampshire, Durham, NH</div>
+              <div class="tl-detail">Research on driven pile bearing capacity, reliability, and data-driven capacity prediction.</div>
+            </div>
+            <div class="tl">
+              <div class="tl-date">2024 to 2026</div>
+              <h4>Research and Teaching Assistant</h4>
+              <div class="tl-org">Advanced Soil Testing and Training Unit, KNUST</div>
+              <div class="tl-detail">
+                <ul>
+                  <li>Field investigations: SPT with cable percussion, ERT, GPR, seismic refraction</li>
+                  <li>Laboratory soil testing and ground improvement research</li>
+                  <li>Tutorials and support for undergraduate geotechnical courses</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tl">
+              <div class="tl-date">2023</div>
+              <h4>Engineering Intern</h4>
+              <div class="tl-org">China Geo-Engineering Corporation, Ghana</div>
+              <div class="tl-detail">Ground investigation, drilling operations and site supervision on active construction projects.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="col-title">Education</h3>
+          <div class="timeline">
+            <div class="tl current">
+              <div class="tl-date">2026 to present</div>
+              <h4>PhD, Civil Engineering (Geotechnical)</h4>
+              <div class="tl-org">University of New Hampshire, Durham, NH</div>
+              <div class="tl-detail">Driven pile foundations and probabilistic reliability analysis. Coursework includes Foundation Design and Machine Learning.</div>
+            </div>
+            <div class="tl">
+              <div class="tl-date">2021 to 2024</div>
+              <h4>BSc Civil Engineering, First Class Honours</h4>
+              <div class="tl-org">Kwame Nkrumah University of Science and Technology, Ghana</div>
+              <div class="tl-detail">
+                GPA 3.84/4.0. Thesis: <em>Bayesian Belief Network modelling of compressive strength variability
+                across cement brands, grades, and curing ages</em>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Projects</h2>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="research">Research</button>
+        <button class="chip" data-filter="field">Field</button>
+        <button class="chip" data-filter="outreach">Outreach</button>
+      </div>
+
+      <div class="proj-grid">
+        <article class="proj reveal" data-cat="research">
+          <div class="proj-top"><span class="proj-year">2023 to 2024</span><span class="tag">Thesis</span></div>
+          <h3>Bayesian Belief Network for concrete strength variability</h3>
+          <p>Probabilistic model of compressive strength across 308 specimens, quantifying how cement brand, grade and curing age shift the strength distribution.</p>
+          <div class="proj-tools"><span>Python</span><span>pgmpy</span><span>Bayesian networks</span></div>
+        </article>
+
+        <article class="proj reveal" data-cat="research">
+          <div class="proj-top"><span class="proj-year">2025</span><span class="tag">Research</span></div>
+          <h3>Lime and quarry dust stabilisation of lateritic gravel</h3>
+          <p>Cyclic wetting and drying tests to assess durability and strength recovery of treated subgrade material. Research assistant under Dr. Frederick N. Charkley.</p>
+          <div class="proj-tools"><span>Laboratory testing</span><span>Ground improvement</span></div>
+        </article>
+
+        <article class="proj reveal" data-cat="field">
+          <div class="proj-top"><span class="proj-year">2025</span><span class="tag earth">Field</span></div>
+          <h3>Accra Airport runway subsurface mapping</h3>
+          <p>Ground penetrating radar survey to image near-surface conditions beneath runway pavement.</p>
+          <div class="proj-tools"><span>GPR</span><span>Data processing</span></div>
+        </article>
+
+        <article class="proj reveal" data-cat="field">
+          <div class="proj-top"><span class="proj-year">2025</span><span class="tag earth">Field</span></div>
+          <h3>Seismic refraction for a tunnel feasibility study, Kwabenya</h3>
+          <p>Seismic refraction survey to characterise subsurface layering in support of a tunnel feasibility study in Accra.</p>
+          <div class="proj-tools"><span>Seismic refraction</span><span>Interpretation</span></div>
+        </article>
+
+        <article class="proj reveal" data-cat="field">
+          <div class="proj-top"><span class="proj-year">2025</span><span class="tag earth">Field</span></div>
+          <h3>Geotechnical investigation for a proposed salt production site</h3>
+          <p>Geotechnical site investigation and subsurface profiling to inform design of a proposed salt production facility.</p>
+          <div class="proj-tools"><span>Site investigation</span><span>Subsurface profiling</span></div>
+        </article>
+
+        <article class="proj reveal" data-cat="outreach">
+          <div class="proj-top"><span class="proj-year">2023 to present</span><span class="tag">Outreach</span></div>
+          <h3>SASIEDU on YouTube</h3>
+          <p>Tutorials on geotechnical data visualisation with OriginLab, Python, QGIS and Power BI for students and practising engineers.</p>
+          <div class="proj-tools"><a href="https://youtube.com/@SASIEDU" target="_blank" rel="noopener noreferrer">Visit channel</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Toolbox</p>
+        <h2 class="section-title">Technical skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box reveal">
+          <h3>Analysis and computing</h3>
+          <div class="skill-row">Python (NumPy, Pandas, scikit-learn)<span class="lvl" data-l="3"></span></div>
+          <div class="skill-row">Bayesian networks (pgmpy)<span class="lvl" data-l="3"></span></div>
+          <div class="skill-row">Monte Carlo, FORM, FOSM<span class="lvl" data-l="2"></span></div>
+          <div class="skill-row">Data visualisation (OriginLab, Power BI)<span class="lvl" data-l="3"></span></div>
+          <div class="skill-row">QGIS<span class="lvl" data-l="2"></span></div>
+        </div>
+        <div class="skill-box reveal">
+          <h3>Geotechnical software</h3>
+          <div class="skill-row">PLAXIS 2D<span class="lvl" data-l="2"></span></div>
+          <div class="skill-row">GeoStudio<span class="lvl" data-l="2"></span></div>
+          <div class="skill-row">AGI EarthImager<span class="lvl" data-l="2"></span></div>
+          <div class="skill-row">AutoCAD<span class="lvl" data-l="2"></span></div>
+        </div>
+        <div class="skill-box reveal">
+          <h3>Field and laboratory</h3>
+          <div class="skill-row">SPT and cable percussion drilling<span class="lvl" data-l="3"></span></div>
+          <div class="skill-row">Electrical resistivity (ERT, VES)<span class="lvl" data-l="3"></span></div>
+          <div class="skill-row">GPR and seismic refraction<span class="lvl" data-l="2"></span></div>
+          <div class="skill-row">Classification and Atterberg limits<span class="lvl" data-l="3"></span></div>
+          <div class="skill-row">Triaxial testing<span class="lvl" data-l="2"></span></div>
+        </div>
+      </div>
+      <div class="legend reveal">
+        <span><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span>Advanced, used independently on projects</span>
+        <span><span class="lvl"><i class="on"></i><i class="on"></i><i></i></span>Proficient, regular working use</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Behind the work</p>
+        <h2 class="section-title">In the field and classroom</h2>
+      </div>
+      <div class="gallery">
+        <figure class="shot reveal" tabindex="0" data-caption="Cable percussion drilling and SPT during a site investigation in Ghana">
+          <img src="field1.jpg" alt="Drilling crew operating a cable percussion rig on site" loading="lazy" />
+          <figcaption>Cable percussion drilling and SPT</figcaption>
+        </figure>
+        <figure class="shot reveal" tabindex="0" data-caption="Laying out an electrical resistivity survey line">
+          <img src="field2.jpg" alt="Engineer in safety vest laying a resistivity survey cable through vegetation" loading="lazy" />
+          <figcaption>Electrical resistivity survey layout</figcaption>
+        </figure>
+        <figure class="shot reveal" tabindex="0" data-caption="Leading a tutorial session for undergraduate civil engineering students at KNUST">
+          <img src="field3.jpg" alt="Tutorial session in a full lecture room at KNUST" loading="lazy" />
+          <figcaption>Undergraduate tutorial at KNUST</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Let's talk</h2>
+        <p style="margin-top:1rem;">
+          I am open to research collaboration and conversations on pile foundations, reliability
+          analysis, geophysics, and data-driven geotechnics.
+        </p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:samuelasiedu.ce@gmail.com">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small>samuelasiedu.ce@gmail.com</span>
+          </a>
+          <a class="contact-item" href="https://www.linkedin.com/in/slasiedu" target="_blank" rel="noopener noreferrer">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></span>
+            <span><small>LinkedIn</small>linkedin.com/in/slasiedu</span>
+          </a>
+          <a class="contact-item" href="https://youtube.com/@SASIEDU" target="_blank" rel="noopener noreferrer">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></span>
+            <span><small>YouTube</small>SASIEDU</span>
+          </a>
+          <div class="contact-item">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span><small>Location</small>University of New Hampshire, Durham, NH</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/maqgjlye" method="POST">
+        <h3>Send a message</h3>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Full name" required />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" placeholder="What would you like to discuss?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap foot">
+      <span>&copy; <span id="year">2026</span> Samuel Asiedu</span>
+      <span>Geotechnical Engineering · University of New Hampshire</span>
+    </div>
+  </footer>
+
+  <button class="icon-btn to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lb-close" aria-label="Close">&times;</button>
+    <img id="lb-img" src="" alt="" />
+    <p id="lb-cap"></p>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <span class="f-name">Samuel Asiedu</span>
-  <span class="f-copy">&copy; 2026 &nbsp;&bull;&nbsp; Geotechnical Engineering &nbsp;&bull;&nbsp; KNUST, Ghana</span>
-</footer>
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-<script>
-  // ---- SCROLL REVEAL ----
-  const revealAll = document.querySelectorAll('.reveal, .tl-item');
-  const ro = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
+    // Theme toggle (remembers choice)
+    (function () {
+      var root = document.documentElement;
+      function isDark() {
+        var t = root.getAttribute('data-theme');
+        if (t) return t === 'dark';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       }
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+
+    // Mobile menu
+    var menuBtn = document.getElementById('menu-btn');
+    var navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
     });
-  }, { threshold: 0.1 });
-  revealAll.forEach(el => ro.observe(el));
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+    });
 
-  // ---- NAV SHADOW ----
-  window.addEventListener('scroll', () => {
-    document.getElementById('main-nav').style.boxShadow =
-      window.scrollY > 30 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
-  });
+    // Scroll reveal
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { revealObs.observe(el); });
 
-  // ---- ANIMATED COUNTERS ----
-  function animateCount(el) {
-    const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals) || 0;
-    const duration = 1600;
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = target.toFixed(decimals);
+    // Animated counters
+    function countUp(el) {
+      var target = parseFloat(el.dataset.count);
+      var dec = parseInt(el.dataset.decimals || '0', 10);
+      if (isNaN(target)) return;
+      var start = performance.now(), dur = 1400;
+      (function step(now) {
+        var p = Math.min((now - start) / dur, 1);
+        el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
     }
-    requestAnimationFrame(step);
-  }
+    var countObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); countObs.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { countObs.observe(el); });
 
-  const counterObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        animateCount(e.target);
-        counterObs.unobserve(e.target);
-      }
+    // Active nav link
+    var sections = document.querySelectorAll('main section[id]');
+    var links = document.querySelectorAll('.nav-links a');
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { navObs.observe(s); });
+
+    // Back to top
+    var toTop = document.getElementById('to-top');
+    window.addEventListener('scroll', function () { toTop.classList.toggle('show', window.scrollY > 700); });
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+
+    // Skill level bars
+    document.querySelectorAll('.skill-row .lvl').forEach(function (el) {
+      var n = parseInt(el.dataset.l, 10);
+      el.innerHTML = [1, 2, 3].map(function (i) { return '<i class="' + (i <= n ? 'on' : '') + '"></i>'; }).join('');
+      el.setAttribute('aria-label', n === 3 ? 'Advanced' : 'Proficient');
     });
-  }, { threshold: 0.5 });
 
-  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
-
-  // ---- PROFICIENCY BARS ----
-  const barObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width + '%';
+    // Project filters
+    document.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        var f = chip.dataset.filter;
+        document.querySelectorAll('.proj').forEach(function (p) {
+          p.classList.toggle('hidden', f !== 'all' && p.dataset.cat !== f);
         });
-        barObs.unobserve(e.target);
-      }
+      });
     });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.prof-bars').forEach(el => barObs.observe(el));
 
-  // ---- DONUT CHARTS ----
-  const CIRC = 2 * Math.PI * 30; // 188.5
-  const donutObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.donut-fill').forEach(circle => {
-          const pct = parseFloat(circle.dataset.pct) / 100;
-          circle.style.strokeDasharray = `${pct * CIRC} ${CIRC}`;
+    // Lightbox
+    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+    function openLb(fig) {
+      var img = fig.querySelector('img');
+      lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = fig.dataset.caption || '';
+      lb.classList.add('open');
+    }
+    function closeLb() { lb.classList.remove('open'); }
+    document.querySelectorAll('.shot').forEach(function (fig) {
+      fig.addEventListener('click', function () { openLb(fig); });
+      fig.addEventListener('keydown', function (e) { if (e.key === 'Enter') openLb(fig); });
+    });
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+    // Contact form (Formspree)
+    var form = document.getElementById('contact-form');
+    var statusEl = document.getElementById('form-status');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Sending...';
+      try {
+        var res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
         });
-        donutObs.unobserve(e.target);
+        if (res.ok) {
+          form.reset();
+          statusEl.className = 'form-status ok';
+          statusEl.textContent = 'Thank you. Your message has been sent.';
+        } else { throw new Error(); }
+      } catch (err) {
+        statusEl.className = 'form-status err';
+        statusEl.textContent = 'Something went wrong. Please email samuelasiedu.ce@gmail.com directly.';
       }
     });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.radial-grid').forEach(el => donutObs.observe(el));
-  async function submitForm(e) {
-    e.preventDefault();
-    const name = document.querySelector('.ff input[type=text]').value;
-    const email = document.querySelector('.ff input[type=email]').value;
-    const message = document.querySelector('.ff textarea').value;
-    if (!name || !email || !message) { alert('Please fill in all fields.'); return; }
-    const res = await fetch('https://formspree.io/f/maqgjlye', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, message })
-    });
-    if (res.ok) alert('Message sent! I will get back to you shortly.');
-    else alert('Something went wrong. Please email me directly.');
-  }
-function toggleTheme() {
-  const root = document.documentElement;
-  const btn = document.getElementById('theme-btn');
-  if (root.classList.toggle('light-mode')) {
-    root.style.setProperty('--bg','#f5f7fa');
-    root.style.setProperty('--bg2','#edf0f4');
-    root.style.setProperty('--bg3','#e2e7ee');
-    root.style.setProperty('--surface','#d8dfe9');
-    root.style.setProperty('--white','#1a2540');
-    root.style.setProperty('--slate','#3a4a6b');
-    root.style.setProperty('--dim','#6b7a99');
-    btn.textContent = '🌙 Dark';
-  } else {
-    root.style.setProperty('--bg','#0b1120');
-    root.style.setProperty('--bg2','#101828');
-    root.style.setProperty('--bg3','#162033');
-    root.style.setProperty('--surface','#1a2540');
-    root.style.setProperty('--white','#f0f6ff');
-    root.style.setProperty('--slate','#94a3b8');
-    root.style.setProperty('--dim','#64748b');
-    btn.textContent = '☀ Light';
-  }
-}
-</script>
-  <button onclick="toggleTheme()" id="theme-btn" style="position:fixed;bottom:1.5rem;right:1.5rem;
-    z-index:999;padding:0.6rem 1.2rem;background:var(--surface);color:var(--teal);border:1px solid var(--border);
-    font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.1em;cursor:pointer;">☀ Light</button>
+  </script>
 </body>
 </html>
