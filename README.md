@@ -24,10 +24,6 @@ The site presents my research on the bearing capacity and reliability of driven 
 - Formspree for the contact form
 - GitHub Pages for hosting
 
-## Updating the site
-
-Edit `index.html` directly on GitHub and commit. Changes go live within a minute or two. Images (`photo.jpeg`, `field1.jpg` to `field3.jpg`) sit in the repository root.
-
 ## Contact
 
 - Email: samuelasiedu.ce@gmail.com
