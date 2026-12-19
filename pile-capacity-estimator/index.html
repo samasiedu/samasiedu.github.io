@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<!--
+  Pile Capacity Estimator
+  Copyright (C) 2026 Sam Asiedu <https://samasiedu.github.io>
+
+  This is a modified version of "Axial Pile Capacity Calculator" from the
+  Geotechnical Toolbox, Copyright (C) 2026 Ali Gheysari, PhD
+  <https://github.com/agheysari/geotechnical-toolbox>.
+
+  Changes by Sam Asiedu, December 2026: rebuilt interface with live
+  recalculation, soil-profile sketch, allowable capacities, CSV export and
+  saved inputs; separate Nq override and Meyerhof (1976) tip method; tip layer
+  chosen below a boundary; layer, profile and range validation; buoyant pile
+  weight for uplift; chart no longer blocks results when offline.
+
+  This program is free software: you can redistribute it and/or modify it
+  under the terms of the GNU General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option)
+  any later version. This program is distributed in the hope that it will be
+  useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+  Public License for more details: <https://www.gnu.org/licenses/gpl-3.0.html>.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Sam Asiedu">
+<meta name="description" content="Ultimate and allowable axial pile capacity in layered soil: Alpha (API RP 2A), Lambda (Vijayvergiya & Focht) and Beta methods for shaft friction, with Meyerhof or Reissner end bearing.">
+<title>Pile Capacity Estimator | Sam Asiedu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --primary: #0284c7; --primary-dark: #0369a1; --primary-light: #e0f2fe;
+    --surface: #fff; --bg: #f8fafc; --surface-alt: #f1f5f9;
+    --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --success: #059669; --success-bg: #ecfdf5;
+    --warning: #b45309; --warning-bg: #fffbeb;
+    --danger: #dc2626; --danger-bg: #fef2f2;
+    --clay: #c9a27e; --clay-bg: #f3e6d8; --sand: #e9c96b; --sand-bg: #fbf1d3; --water: #0ea5e9;
+    --radius: 10px; --radius-lg: 16px;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / .07), 0 2px 4px -2px rgb(0 0 0 / .07);
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 16px 8px; background: var(--bg); color: var(--text);
+         font-family: var(--font); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 1240px; margin: 0 auto; }
+
+  /* Header */
+  .tool-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .tool-header h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.015em; display: flex; align-items: center; gap: 10px; }
+  .tool-header .subtitle { margin: 6px 0 0; max-width: 80ch; font-size: 13px; color: var(--muted); }
+  .byline { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .byline a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  .side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }
+  .main-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow); min-width: 0; }
+  .card-title { margin: 0 0 14px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+                display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-title .step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark); font-size: 11px; margin-right: 8px; }
+
+  /* Forms */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .sub-head { grid-column: 1 / -1; margin: 6px 0 -4px; font-size: 11px; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: .05em; }
+  label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  label .info { cursor: help; color: #94a3b8; margin-left: 3px; }
+  input, select { width: 100%; padding: 8px 11px; font: inherit; font-size: 14px; color: var(--text); background: #fff;
+                  border: 1px solid var(--border); border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+  input:disabled { background: var(--surface-alt); color: #94a3b8; }
+  input[type="checkbox"] { width: auto; }
+  input[type="range"] { padding: 0; accent-color: var(--primary); }
+  .input-error { border-color: var(--danger) !important; background: var(--danger-bg) !important; }
+  .with-range { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; }
+  .hint { font-size: 12px; color: var(--muted); }
+
+  /* Buttons */
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; font: inherit; font-size: 13px;
+           font-weight: 600; color: #fff; background: var(--primary); border: none; border-radius: 8px; cursor: pointer; transition: background .15s; }
+  button:hover { background: var(--primary-dark); }
+  .btn-secondary { background: var(--surface); color: #334155; border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--surface-alt); }
+  .icon-btn { padding: 5px 9px; background: transparent; color: #94a3b8; border: 1px solid transparent; }
+  .icon-btn:hover { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+
+  /* Tables */
+  .table-scroll { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); white-space: nowrap; }
+  td:first-child { white-space: nowrap; }
+  th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  td input, td select { padding: 6px 8px; font-size: 13px; min-width: 70px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); font-size: 12.5px; }
+  tr.hl td { background: #f0f9ff; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .swatch.clay { background: var(--clay); } .swatch.sand { background: var(--sand); }
+  .table-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .table-actions .spacer { margin-left: auto; }
+
+  /* Results */
+  .hero { padding: 18px; border-radius: var(--radius); background: linear-gradient(135deg, #0369a1, #0284c7); color: #fff; }
+  .hero .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+  .hero .val { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-top: 2px; }
+  .hero .val small { font-size: 15px; font-weight: 600; opacity: .85; }
+  .hero .allow { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .25); font-size: 13px; }
+  .hero .allow b { font-size: 18px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .stat { padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+  .stat .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .stat .val { font-size: 18px; font-weight: 800; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+  .stat.up .val { color: var(--success); }
+  .split { margin-top: 12px; }
+  .split-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--surface-alt); }
+  .split-bar span { transition: width .3s ease; }
+  .split-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .placeholder { padding: 18px; text-align: center; color: var(--muted); font-size: 13px; background: var(--bg); border: 1px dashed #cbd5e1; border-radius: var(--radius); }
+  .is-stale { opacity: .45; filter: grayscale(.6); transition: opacity .2s; }
+
+  .msgs { display: flex; flex-direction: column; gap: 6px; }
+  .msg { padding: 8px 12px; border-radius: 8px; font-size: 12.5px; border-left: 3px solid; }
+  .msg.err { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+  .msg.warn { background: var(--warning-bg); border-color: #f59e0b; color: #92400e; }
+
+  .tip-box { padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; }
+  .tip-box .gov { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--warning-bg); color: var(--warning); font-size: 11px; font-weight: 700; }
+
+  .chart-box { position: relative; height: 420px; margin-top: 14px; }
+  .chart-off { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+
+  #profileSvg { width: 100%; height: auto; display: block; }
+  #profileSvg .lyr { transition: opacity .15s; }
+  #profileSvg .lyr.hl rect { stroke: var(--primary); stroke-width: 2; }
+
+  details.formulas { font-size: 13px; }
+  details.formulas summary { cursor: pointer; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  details.formulas .f { font-family: var(--mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 6px 0 12px; overflow-x: auto; }
+  details.formulas h4 { margin: 16px 0 4px; font-size: 13px; }
+
+  .site-footer { margin-top: 28px; padding: 20px 12px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); }
+  .site-footer a { color: var(--muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--primary); }
+  .site-footer .sep { color: #cbd5e1; margin: 0 6px; }
+  .site-footer .disclaimer { max-width: 80ch; margin: 8px auto 0; font-size: 11.5px; }
+
+  .hidden { display: none !important; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .header-actions, .table-actions, .icon-btn, #pileLengthRange { display: none !important; }
+    .layout { grid-template-columns: 1fr 300px; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .side { position: static; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="tool-header">
+    <div>
+      <h1>
+        <svg width="38" height="38" aria-hidden="true" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#E0F2FE"/><rect x="8" y="22" width="48" height="16" fill="#F3E6D8"/><rect x="8" y="38" width="48" height="18" fill="#FBF1D3"/><line x1="8" y1="30" x2="56" y2="30" stroke="#0EA5E9" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="27" y="10" width="10" height="40" rx="1.5" fill="#334155"/><path d="M27 50 32 56 37 50Z" fill="#1E293B"/><path d="M32 2v6m0 0-3-3m3 3 3-3" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Pile Capacity Estimator
+      </h1>
+      <p class="subtitle">Ultimate and allowable axial capacity of a single pile in layered soil. Shaft friction by the Alpha (API RP 2A) or Lambda (Vijayvergiya &amp; Focht) method in clay and the Beta method in sand; end bearing by N<sub>c</sub> = 9 in clay and Meyerhof (1976) or Reissner N<sub>q</sub> in sand. SI units (m, kN, kPa).</p>
+      <div class="byline">By <a href="https://samasiedu.github.io" target="_blank" rel="noopener noreferrer">Sam Asiedu</a></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" id="exampleBtn" title="Fill in a worked example">Load example</button>
+      <button class="btn-secondary" id="resetBtn" title="Clear all inputs">Reset</button>
+      <button class="btn-secondary" id="printBtn" title="Print or save as PDF">Print / PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="main-col">
+
+      <!-- 1. Pile and site -->
+      <section class="card">
+        <h2 class="card-title"><span><span class="step">1</span>Pile, site &amp; methods</span>
+          <label class="toggle"><input type="checkbox" id="upliftOn" data-field="upliftOn"> Include uplift</label>
+        </h2>
+        <div class="form-grid">
+          <div class="sub-head">Pile</div>
+          <div class="form-group with-range">
+            <label for="pileLength">Embedded length, L (m)</label>
+            <input type="number" id="pileLength" data-field="pileLength" placeholder="e.g. 15" step="0.5" min="0">
+            <input type="range" id="pileLengthRange" min="1" max="60" step="0.5" value="15" aria-label="Pile length slider">
+          </div>
+          <div class="form-group">
+            <label for="pileDiameter">Diameter / width, D (m)</label>
+            <input type="number" id="pileDiameter" data-field="pileDiameter" placeholder="e.g. 0.6" step="0.05" min="0">
+          </div>
+          <div class="form-group">
+            <label for="pileShape">Cross-section</label>
+            <select id="pileShape" data-field="pileShape">
+              <option value="circular">Circular (closed-end)</option>
+              <option value="square">Square</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pileInstall">Installation <span class="info" title="Sets the default lateral earth pressure coefficient K in sand: 0.8 for driven piles, 0.5 for drilled shafts.">ⓘ</span></label>
+            <select id="pileInstall" data-field="pileInstall">
+              <option value="driven">Driven (K = 0.8)</option>
+              <option value="drilled">Drilled shaft (K = 0.5)</option>
+            </select>
+          </div>
+
+          <div class="sub-head">Groundwater</div>
+          <div class="form-group">
+            <label for="gwDepth">Water table depth, z<sub>w</sub> (m)</label>
+            <input type="number" id="gwDepth" data-field="gwDepth" placeholder="e.g. 3" step="0.1" min="0">
+          </div>
+          <div class="form-group">
+            <label for="gammaW">&gamma;<sub>w</sub> (kN/m³)</label>
+            <input type="number" id="gammaW" data-field="gammaW" step="0.01" min="0">
+          </div>
+
+          <div class="sub-head">Methods &amp; limits</div>
+          <div class="form-group">
+            <label for="methodClay">Shaft friction in clay</label>
+            <select id="methodClay" data-field="methodClay">
+              <option value="alpha">Alpha (API RP 2A)</option>
+              <option value="lambda">Lambda (Vijayvergiya &amp; Focht)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="methodTip">End bearing in sand, N<sub>q</sub> <span class="info" title="Meyerhof (1976) N*q is the deep-foundation factor for piles, with limiting tip resistance 0.5·pa·N*q·tanφ. Reissner N*q is the shallow-footing factor and is much lower (conservative).">ⓘ</span></label>
+            <select id="methodTip" data-field="methodTip">
+              <option value="meyerhof">Meyerhof (1976), piles</option>
+              <option value="reissner">Reissner (shallow, conservative)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="capFsSand">Max f<sub>s</sub> in sand (kPa)</label>
+            <input type="number" id="capFsSand" data-field="capFsSand" step="5" min="0" placeholder="no limit">
+          </div>
+          <div class="form-group">
+            <label for="capQb">Max q<sub>b</sub> in sand (kPa)</label>
+            <input type="number" id="capQb" data-field="capQb" step="500" min="0" placeholder="no limit">
+          </div>
+
+          <div class="sub-head">Design</div>
+          <div class="form-group">
+            <label for="fsComp">Factor of safety, compression</label>
+            <input type="number" id="fsComp" data-field="fsComp" step="0.1" min="1">
+          </div>
+          <div class="form-group uplift-only">
+            <label for="fsUp">Factor of safety, uplift</label>
+            <input type="number" id="fsUp" data-field="fsUp" step="0.1" min="1">
+          </div>
+          <div class="form-group uplift-only">
+            <label for="upliftReduction">Uplift shaft-friction factor <span class="info" title="Multiplier applied to compressive shaft friction for tension loading, typically 0.67 to 0.75.">ⓘ</span></label>
+            <input type="number" id="upliftReduction" data-field="upliftReduction" step="0.05" min="0" max="1">
+          </div>
+          <div class="form-group uplift-only">
+            <label for="pileGamma">Pile unit weight, &gamma;<sub>p</sub> (kN/m³)</label>
+            <input type="number" id="pileGamma" data-field="pileGamma" step="0.5" min="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Soil layers -->
+      <section class="card">
+        <h2 class="card-title"><span><span class="step">2</span>Soil profile</span><span class="hint" style="text-transform:none;letter-spacing:0;font-weight:500">Each layer starts where the one above ends</span></h2>
+        <div class="table-scroll">
+          <table id="layersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="num">Top<small>m</small></th>
+                <th>Bottom<small>m</small></th>
+                <th>Soil</th>
+                <th>&gamma;<small>kN/m³</small></th>
+                <th>S<sub>u</sub><small>kPa, clay</small></th>
+                <th>&phi;′<small>deg, sand</small></th>
+                <th title="Override the computed alpha (clay, Alpha method) or beta (sand)">&alpha; / &beta;<small>override</small></th>
+                <th title="Override the end-bearing factor Nq (sand at the pile tip)">N<sub>q</sub><small>override, sand</small></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="layersBody"></tbody>
+          </table>
+        </div>
+        <div class="table-actions">
+          <button id="addLayerBtn">+ Add layer</button>
+          <span class="hint">Leave overrides blank to use the method's value. The N<sub>q</sub> override only affects the layer at the pile tip.</span>
+        </div>
+      </section>
+
+      <div class="msgs" id="msgs"></div>
+
+      <!-- 3. Detailed results -->
+      <section class="card" id="detailCard">
+        <h2 class="card-title"><span><span class="step">3</span>Load transfer breakdown</span></h2>
+        <div id="detailBody">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Depth (m)</th><th>Soil / method</th><th class="num">&sigma;′<sub>v</sub> mid (kPa)</th>
+                  <th class="num">Coefficient</th><th class="num">f<sub>s</sub> (kPa)</th><th class="num">Q<sub>s</sub> (kN)</th><th class="num">Share</th>
+                </tr>
+              </thead>
+              <tbody id="skinBody"></tbody>
+            </table>
+          </div>
+          <h4 style="margin:18px 0 8px">End bearing</h4>
+          <div class="tip-box" id="tipBox"></div>
+          <div class="chart-box"><canvas id="capacityChart" aria-label="Load transfer versus depth"></canvas></div>
+          <div class="table-actions">
+            <span class="hint">Hover a row to highlight the layer on the profile sketch.</span>
+            <span class="spacer"></span>
+            <button class="btn-secondary" id="csvBtn">Download CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <details class="formulas">
+          <summary>Methods &amp; formulas</summary>
+          <h4>Effective vertical stress</h4>
+          <div class="f">σ′v(z) = Σ γ·Δz above z_w + Σ (γ − γw)·Δz below z_w, evaluated at each layer's mid-depth (shaft) and at the tip.</div>
+          <h4>Clay, Alpha method (API RP 2A)</h4>
+          <div class="f">ψ = Su/σ′v;  α = 0.5ψ^−0.5 (ψ ≤ 1), 0.5ψ^−0.25 (ψ &gt; 1), α ≤ 1;  fs = α·Su</div>
+          <h4>Clay, Lambda method (Vijayvergiya &amp; Focht, 1972)</h4>
+          <div class="f">fs,avg = λ(σ′m + 2Su,m);  λ ≈ max(0.11, 0.13 + 0.37·e^(−L/15))  (fit to the λ–L chart, L in m), averaged over the clay layers</div>
+          <h4>Sand, Beta method</h4>
+          <div class="f">β = K·tan(0.8φ′), K = 0.8 driven / 0.5 drilled;  fs = β·σ′v ≤ fs,max</div>
+          <h4>End bearing</h4>
+          <div class="f">Clay: qb = 9·Su<br>Sand, Meyerhof (1976): qb = N*q·σ′v,tip ≤ 0.5·pa·N*q·tanφ′ (pa = 100 kPa), N*q from Meyerhof's chart, φ′ = 20–45°<br>Sand, Reissner: N*q = e^(π tanφ′)·tan²(45° + φ′/2);  qb = N*q·σ′v,tip<br>All sand: qb ≤ qb,max (user limit);  Qb = qb·A</div>
+          <h4>Capacities</h4>
+          <div class="f">Qu = Qs + Qb;  Qall = Qu / FS<br>Uplift: Qup = η·Qs + W′p,  W′p = A·[γp·L − γw·max(0, L − z_w)] (buoyant below the water table);  Qup,all = Qup / FSup</div>
+          <p class="hint">Perimeter = πD (circular) or 4D (square); area = πD²/4 or D². Circular piles are treated as closed-ended (no plug analysis).</p>
+        </details>
+      </section>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="side">
+      <section class="card" id="summaryCard">
+        <h2 class="card-title"><span>Results</span><span id="liveBadge" class="hint" style="text-transform:none;letter-spacing:0">updates as you type</span></h2>
+        <div id="summaryBody"></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title"><span>Profile sketch</span></h2>
+        <svg id="profileSvg" viewBox="0 0 300 460" role="img" aria-label="Soil profile with pile"></svg>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      &copy; 2026 <strong>Sam Asiedu</strong>
+      <span class="sep">&bull;</span><a href="https://samasiedu.github.io" target="_blank" rel="noopener noreferrer">samasiedu.github.io</a>
+      <span class="sep">&bull;</span><a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>
+    </div>
+    <p class="disclaimer">For preliminary design, checking and teaching. Static-analysis capacities carry large uncertainty; confirm with site-specific data, load testing and the governing design code. Use is at your own risk.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- State ---------------- */
+  const STORE = 'pileCapacityEstimator.sa.v1';
+  const DEFAULTS = {
+    pileLength: '', pileDiameter: '', pileShape: 'circular', pileInstall: 'driven',
+    gwDepth: '', gammaW: '9.81', methodClay: 'alpha', methodTip: 'meyerhof',
+    capFsSand: '100', capQb: '10000', fsComp: '2.5', fsUp: '3.0',
+    upliftOn: false, upliftReduction: '0.70', pileGamma: '24'
+  };
+  const EMPTY_LAYER = () => ({ bottom: '', type: 'clay', gamma: '', su: '', phi: '', coef: '', nq: '' });
+  const EXAMPLE = {
+    fields: Object.assign({}, DEFAULTS, { pileLength: '18', pileDiameter: '0.45', gwDepth: '2', upliftOn: true }),
+    layers: [
+      { bottom: '3', type: 'sand', gamma: '18', su: '', phi: '30', coef: '', nq: '' },
+      { bottom: '11', type: 'clay', gamma: '17.5', su: '45', phi: '', coef: '', nq: '' },
+      { bottom: '25', type: 'sand', gamma: '19.5', su: '', phi: '34', coef: '', nq: '' }
+    ]
+  };
+
+  let S = Object.assign({}, DEFAULTS);
+  let layers = [EMPTY_LAYER()];
+  let last = null;      // last successful result
+  let chart = null;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (saved && saved.fields && Array.isArray(saved.layers)) {
+      S = Object.assign({}, DEFAULTS, saved.fields);
+      layers = saved.layers.length ? saved.layers.map(l => Object.assign(EMPTY_LAYER(), l)) : [EMPTY_LAYER()];
+    }
+  } catch (e) { /* storage unavailable: start fresh */ }
+
+  const $ = id => document.getElementById(id);
+  const num = v => (v === '' || v === null || v === undefined) ? NaN : Number(v);
+  const numOr = (v, d) => { const n = num(v); return isNaN(n) ? d : n; };
+  const fmt = (x, d = 1) => (x === null || x === undefined || !isFinite(x)) ? '–'
+    : x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------------- Meyerhof (1976) N*q for piles (Das, Principles of Foundation Engineering) ---------------- */
+  const MEYERHOF_NQ = [
+    [20, 12.4], [21, 13.8], [22, 15.5], [23, 17.9], [24, 21.4], [25, 26.0], [26, 29.5], [27, 34.0], [28, 39.7],
+    [29, 46.5], [30, 56.7], [31, 68.2], [32, 81.0], [33, 96.0], [34, 115.0], [35, 143.0], [36, 168.0], [37, 194.0],
+    [38, 231.0], [39, 276.0], [40, 346.0], [41, 420.0], [42, 525.0], [43, 650.0], [44, 780.0], [45, 930.0]
+  ];
+  function meyerhofNq(phi) {
+    const p = Math.min(45, Math.max(20, phi));
+    for (let k = 1; k < MEYERHOF_NQ.length; k++) {
+      const [p1, n1] = MEYERHOF_NQ[k - 1], [p2, n2] = MEYERHOF_NQ[k];
+      if (p <= p2) return n1 + (n2 - n1) * (p - p1) / (p2 - p1);
+    }
+    return MEYERHOF_NQ[MEYERHOF_NQ.length - 1][1];
+  }
+  const reissnerNq = phi => { const r = phi * Math.PI / 180; return Math.exp(Math.PI * Math.tan(r)) * Math.pow(Math.tan(Math.PI / 4 + r / 2), 2); };
+
+  /* ---------------- Calculation ---------------- */
+  function isPristine() {
+    return ['pileLength', 'pileDiameter', 'gwDepth'].every(k => S[k] === '') &&
+      layers.every(l => ['bottom', 'gamma', 'su', 'phi', 'coef', 'nq'].every(k => l[k] === ''));
+  }
+
+  function compute() {
+    const E = [], W = [];
+    const err = (key, msg) => E.push({ key, msg });
+
+    const L = num(S.pileLength), D = num(S.pileDiameter), zw = num(S.gwDepth);
+    const gw = num(S.gammaW), gp = num(S.pileGamma);
+    const capFs = numOr(S.capFsSand, Infinity), capQb = numOr(S.capQb, Infinity);
+    const FSc = num(S.fsComp), FSu = num(S.fsUp), eta = num(S.upliftReduction);
+    const uplift = !!S.upliftOn;
+
+    if (!(L > 0)) err('pileLength', 'Enter a pile length greater than 0.');
+    if (!(D > 0)) err('pileDiameter', 'Enter a pile diameter / width greater than 0.');
+    else if (L > 0 && D > L / 2) W.push('Diameter is large relative to length; this is closer to a shallow or pier foundation.');
+    if (!(zw >= 0)) err('gwDepth', 'Enter the water table depth (0 or deeper; use a large value if there is no water table).');
+    if (!(gw > 0)) err('gammaW', 'γw must be greater than 0.');
+    if (!(capFs >= 0)) err('capFsSand', 'The sand fs limit cannot be negative.');
+    if (!(capQb >= 0)) err('capQb', 'The sand qb limit cannot be negative.');
+    if (!(FSc >= 1)) err('fsComp', 'Factor of safety must be at least 1.');
+    if (uplift) {
+      if (!(FSu >= 1)) err('fsUp', 'Uplift factor of safety must be at least 1.');
+      if (!(eta > 0 && eta <= 1)) err('upliftReduction', 'Uplift shaft-friction factor must be between 0 and 1.');
+      if (!(gp > 0)) err('pileGamma', 'Enter the pile unit weight.');
+    }
+
+    if (!layers.length) err(null, 'Add at least one soil layer.');
+    const Ls = [];
+    let top = 0;
+    layers.forEach((l, i) => {
+      const k = f => `L${i}.${f}`, n = `Layer ${i + 1}`;
+      const b = num(l.bottom), g = num(l.gamma), su = num(l.su), phi = num(l.phi);
+      const coef = l.coef === '' ? null : num(l.coef);
+      const nq = (l.nq === '' || l.type !== 'sand') ? null : num(l.nq);
+      if (!(b > top)) err(k('bottom'), `${n}: bottom depth must be below its top (${fmt(top, 2)} m).`);
+      if (!(g > 0)) err(k('gamma'), `${n}: enter a unit weight.`);
+      else if (gw > 0 && zw >= 0 && b > zw && g <= gw) err(k('gamma'), `${n}: unit weight must exceed γw below the water table.`);
+      if (l.type === 'clay' && !(su > 0)) err(k('su'), `${n}: enter the undrained shear strength Su.`);
+      if (l.type === 'sand' && !(phi > 0 && phi < 50)) err(k('phi'), `${n}: enter a friction angle between 0 and 50°.`);
+      if (coef !== null && !(coef >= 0 && coef <= 3)) err(k('coef'), `${n}: α/β override must be between 0 and 3.`);
+      if (nq !== null && !(nq > 0)) err(k('nq'), `${n}: Nq override must be greater than 0.`);
+      Ls.push({ i, top, bottom: b, type: l.type, gamma: g, su, phi, coef, nq });
+      if (b > top) top = b;
+    });
+    if (!E.length && L > top + 1e-9) err('pileLength', `The soil profile ends at ${fmt(top, 2)} m, above the pile tip at ${fmt(L, 2)} m. Deepen the last layer or add one.`);
+    if (E.length) return { E, W };
+
+    const shape = S.pileShape === 'square' ? 'square' : 'circular';
+    const per = shape === 'square' ? 4 * D : Math.PI * D;
+    const A = shape === 'square' ? D * D : Math.PI * D * D / 4;
+    const K = S.pileInstall === 'drilled' ? 0.5 : 0.8;
+
+    const sigmaV = z => {
+      let s = 0;
+      for (const l of Ls) {
+        if (l.top >= z) break;
+        const a = l.top, b = Math.min(l.bottom, z);
+        const dry = Math.max(0, Math.min(b, zw) - a);
+        const wet = Math.max(0, b - Math.max(a, zw));
+        s += l.gamma * dry + (l.gamma - gw) * wet;
+      }
+      return s;
+    };
+
+    /* Shaft */
+    const rows = [];
+    let Qs = 0, lamL = 0, lamSu = 0, lamSig = 0;
+    for (const l of Ls) {
+      if (l.top >= L) break;
+      const t = l.top, b = Math.min(l.bottom, L), dz = b - t, sv = sigmaV((t + b) / 2);
+      const r = { i: l.i, top: t, bottom: b, dz, type: l.type, sv, fs: 0, qs: 0, coef: '', method: '', capped: false, override: l.coef !== null };
+      if (l.type === 'clay' && S.methodClay === 'lambda') {
+        r.lambda = true; r.method = 'Clay, λ';
+        lamL += dz; lamSu += l.su * dz; lamSig += sv * dz;
+      } else if (l.type === 'clay') {
+        let a = l.coef;
+        if (a === null) {
+          const psi = sv > 0 ? l.su / sv : 1;
+          a = Math.min(1, psi <= 1 ? 0.5 * Math.pow(psi, -0.5) : 0.5 * Math.pow(psi, -0.25));
+        }
+        r.fs = a * l.su; r.coef = `α = ${fmt(a, 2)}`; r.method = 'Clay, α';
+      } else {
+        const beta = l.coef !== null ? l.coef : K * Math.tan(0.8 * l.phi * Math.PI / 180);
+        let fs = beta * sv;
+        if (fs > capFs) { fs = capFs; r.capped = true; }
+        r.fs = fs; r.coef = `β = ${fmt(beta, 3)}`; r.method = 'Sand, β';
+      }
+      r.qs = r.fs * per * dz;
+      rows.push(r);
+    }
+    let lam = null;
+    if (lamL > 0) {
+      lam = Math.max(0.11, 0.13 + 0.37 * Math.exp(-L / 15));
+      const fsL = lam * (lamSig / lamL + 2 * lamSu / lamL);
+      rows.filter(r => r.lambda).forEach(r => { r.fs = fsL; r.qs = fsL * per * r.dz; r.coef = `λ = ${fmt(lam, 3)}`; });
+      if (Ls.some(l => l.coef !== null && l.type === 'clay')) W.push('α overrides are ignored for clay layers when the Lambda method is selected.');
+    }
+    rows.forEach(r => { Qs += r.qs; });
+    const capped = rows.filter(r => r.capped).map(r => r.i + 1);
+    if (capped.length) W.push(`Sand shaft friction was limited to ${fmt(capFs, 0)} kPa in layer ${capped.join(', ')}.`);
+
+    /* Tip: the layer the tip bears on. At a boundary, that is the layer below. */
+    const tipL = Ls.find(l => L < l.bottom - 1e-9) || Ls[Ls.length - 1];
+    const svTip = sigmaV(L);
+    const tip = { layer: tipL.i, type: tipL.type, svTip, govern: null };
+    if (tipL.bottom - L < 3 * D && tipL !== Ls[Ls.length - 1]) {
+      W.push(`The pile tip is within 3D (${fmt(3 * D, 2)} m) of the base of layer ${tipL.i + 1}; the layer below may affect end bearing.`);
+    }
+    if (tipL === Ls[Ls.length - 1] && Math.abs(tipL.bottom - L) < 1e-9) {
+      W.push('The pile tip sits at the base of the profile; soil below is assumed the same as the last layer.');
+    }
+    if (tipL.type === 'clay') {
+      tip.N = 9; tip.Nlabel = 'Nc'; tip.qb = 9 * tipL.su;
+      tip.text = `Clay, Nc = 9, Su = ${fmt(tipL.su)} kPa`;
+    } else {
+      const meyer = S.methodTip !== 'reissner';
+      let Nq = tipL.nq, src = 'override';
+      if (Nq === null) {
+        src = meyer ? 'Meyerhof' : 'Reissner';
+        Nq = meyer ? meyerhofNq(tipL.phi) : reissnerNq(tipL.phi);
+        if (meyer && (tipL.phi < 20 || tipL.phi > 45)) W.push(`φ′ = ${fmt(tipL.phi)}° is outside Meyerhof's chart (20–45°); N*q was taken at the chart limit.`);
+      }
+      tip.N = Nq; tip.Nlabel = 'Nq';
+      tip.qbCalc = Nq * svTip;
+      let qb = tip.qbCalc;
+      if (meyer) {
+        tip.qLim = 0.5 * 100 * Nq * Math.tan(tipL.phi * Math.PI / 180);
+        if (tip.qLim < qb) { qb = tip.qLim; tip.govern = 'Meyerhof limit'; }
+      }
+      if (capQb < qb) { qb = capQb; tip.govern = 'user limit'; }
+      tip.qb = qb;
+      tip.text = `Sand, N<sub>q</sub> = ${fmt(Nq, 1)} (${src}), φ′ = ${fmt(tipL.phi)}°`;
+      if (meyer && S.pileInstall === 'drilled') W.push("Meyerhof's N*q was developed for driven piles; drilled-shaft end bearing in sand is usually lower.");
+    }
+    tip.Qb = tip.qb * A;
+
+    const Qu = Qs + tip.Qb;
+    const Wp = Math.max(0, A * (gp * L - gw * Math.max(0, L - zw)));
+    const Qup = uplift ? eta * Qs + Wp : null;
+
+    return {
+      E, W, L, D, A, per, zw, Qs, Qb: tip.Qb, Qu, Qall: Qu / FSc, FSc,
+      Wp, Qup, Qupall: uplift ? Qup / FSu : null, FSu, eta, uplift, rows, tip, lam, Ls
+    };
+  }
+
+  /* ---------------- Layers table ---------------- */
+  const body = $('layersBody');
+  function renderLayers() {
+    body.innerHTML = layers.map((l, i) => {
+      const clay = l.type === 'clay';
+      const inp = (key, step, dis, ph = '') =>
+        `<input type="number" step="${step}" data-row="${i}" data-key="${key}" value="${dis ? '' : esc(l[key])}" ${dis ? 'disabled' : ''} placeholder="${ph}">`;
+      return `<tr data-i="${i}">
+        <td><span class="swatch ${clay ? 'clay' : 'sand'}"></span>${i + 1}</td>
+        <td class="num mono top-cell"></td>
+        <td>${inp('bottom', '0.5', false)}</td>
+        <td><select data-row="${i}" data-key="type">
+              <option value="clay" ${clay ? 'selected' : ''}>Clay</option>
+              <option value="sand" ${!clay ? 'selected' : ''}>Sand</option></select></td>
+        <td>${inp('gamma', '0.1', false)}</td>
+        <td>${inp('su', '1', !clay)}</td>
+        <td>${inp('phi', '0.5', clay)}</td>
+        <td>${inp('coef', '0.01', false, 'auto')}</td>
+        <td>${inp('nq', '1', clay, clay ? '' : 'auto')}</td>
+        <td><button class="icon-btn" data-del="${i}" title="Remove layer ${i + 1}" aria-label="Remove layer ${i + 1}">✕</button></td>
+      </tr>`;
+    }).join('');
+    updateTops();
+  }
+  function updateTops() {
+    let top = 0;
+    body.querySelectorAll('.top-cell').forEach((c, i) => {
+      c.textContent = fmt(top, 2);
+      const b = num(layers[i].bottom);
+      if (b > top) top = b;
+    });
+  }
+  body.addEventListener('input', e => {
+    const t = e.target, i = +t.dataset.row, k = t.dataset.key;
+    if (isNaN(i) || !k || k === 'type') return;
+    layers[i][k] = t.value;
+    if (k === 'bottom') updateTops();
+    schedule();
+  });
+  body.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.key !== 'type') return;
+    const l = layers[+t.dataset.row];
+    l.type = t.value;
+    if (l.type === 'clay') { l.phi = ''; l.nq = ''; } else { l.su = ''; }
+    renderLayers(); schedule();
+  });
+  body.addEventListener('click', e => {
+    const b = e.target.closest('[data-del]');
+    if (!b) return;
+    layers.splice(+b.dataset.del, 1);
+    if (!layers.length) layers.push(EMPTY_LAYER());
+    renderLayers(); schedule();
+  });
+  $('addLayerBtn').addEventListener('click', () => {
+    const prev = layers[layers.length - 1];
+    const nl = EMPTY_LAYER();
+    if (prev) nl.type = prev.type;
+    layers.push(nl);
+    renderLayers(); schedule();
+    const inputs = body.querySelectorAll(`[data-row="${layers.length - 1}"][data-key="bottom"]`);
+    if (inputs[0]) inputs[0].focus();
+  });
+
+  /* ---------------- Global fields ---------------- */
+  function loadFields() {
+    document.querySelectorAll('[data-field]').forEach(el => {
+      const k = el.dataset.field;
+      if (el.type === 'checkbox') el.checked = !!S[k]; else el.value = S[k];
+    });
+    syncRange(); syncUplift();
+  }
+  document.querySelectorAll('[data-field]').forEach(el => {
+    el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input', () => {
+      const k = el.dataset.field;
+      S[k] = el.type === 'checkbox' ? el.checked : el.value;
+      if (k === 'pileLength') syncRange();
+      if (k === 'upliftOn') syncUplift();
+      schedule();
+    });
+  });
+  const range = $('pileLengthRange');
+  function syncRange() {
+    const deepest = layers.reduce((m, l) => Math.max(m, numOr(l.bottom, 0)), 0);
+    const L = num(S.pileLength);
+    range.max = Math.max(30, Math.ceil(Math.max(deepest, isNaN(L) ? 0 : L) / 5) * 5);
+    if (!isNaN(L)) range.value = L;
+  }
+  range.addEventListener('input', () => { S.pileLength = range.value; $('pileLength').value = range.value; schedule(true); });
+  function syncUplift() {
+    document.querySelectorAll('.uplift-only').forEach(el => el.classList.toggle('hidden', !S.upliftOn));
+  }
+
+  /* ---------------- Rendering ---------------- */
+  let timer = null;
+  function schedule(now) {
+    clearTimeout(timer);
+    timer = setTimeout(update, now ? 0 : 160);
+  }
+
+  function update() {
+    try { localStorage.setItem(STORE, JSON.stringify({ fields: S, layers })); } catch (e) { /* ignore */ }
+    document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+    const msgs = $('msgs');
+    syncRange();
+
+    if (isPristine()) {
+      last = null;
+      msgs.innerHTML = '';
+      $('summaryBody').innerHTML = '<div class="placeholder">Enter the pile, groundwater and soil layers, or press <b>Load example</b>.<br>Results update as you type.</div>';
+      $('detailCard').classList.add('hidden');
+      drawProfile(null);
+      return;
+    }
+
+    const R = compute();
+    msgs.innerHTML = R.E.map(m => `<div class="msg err">${esc(m.msg)}</div>`).join('') +
+                     R.W.map(m => `<div class="msg warn">${esc(m)}</div>`).join('');
+    R.E.forEach(m => {
+      if (!m.key) return;
+      let el;
+      if (m.key.startsWith('L')) {
+        const [i, f] = m.key.slice(1).split('.');
+        el = body.querySelector(`[data-row="${i}"][data-key="${f}"]`);
+      } else el = $(m.key);
+      if (el) el.classList.add('input-error');
+    });
+
+    if (R.E.length) {
+      // keep the last good answer visible but greyed out, so the page doesn't jump while typing
+      $('summaryCard').classList.toggle('is-stale', !!last);
+      $('detailCard').classList.toggle('is-stale', !!last);
+      if (!last) {
+        $('summaryBody').innerHTML = '<div class="placeholder">Complete the highlighted inputs to see results.</div>';
+        $('detailCard').classList.add('hidden');
+      }
+      $('liveBadge').textContent = 'inputs incomplete';
+      drawProfile(null);
+      return;
+    }
+    last = R;
+    $('summaryCard').classList.remove('is-stale');
+    $('detailCard').classList.remove('is-stale', 'hidden');
+    $('liveBadge').textContent = 'updates as you type';
+    renderSummary(R); renderDetail(R); drawProfile(R); drawChart(R);
+  }
+
+  function renderSummary(R) {
+    const pS = R.Qu > 0 ? R.Qs / R.Qu * 100 : 0, pB = 100 - pS;
+    let h = `<div class="hero">
+        <div class="lbl">Ultimate compressive capacity, Q<sub>u</sub></div>
+        <div class="val">${fmt(R.Qu, 0)} <small>kN</small></div>
+        <div class="allow">Allowable Q<sub>all</sub> = Q<sub>u</sub>/${fmt(R.FSc, 1)} = <b>${fmt(R.Qall, 0)} kN</b></div>
+      </div>
+      <div class="split">
+        <div class="split-bar"><span style="width:${pS}%;background:#0284c7"></span><span style="width:${pB}%;background:#059669"></span></div>
+        <div class="split-legend"><span><span class="dot" style="background:#0284c7"></span>Shaft ${fmt(pS, 0)}%</span><span><span class="dot" style="background:#059669"></span>Tip ${fmt(pB, 0)}%</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="lbl">Shaft, Q<sub>s</sub></div><div class="val">${fmt(R.Qs, 0)} kN</div></div>
+        <div class="stat"><div class="lbl">Tip, Q<sub>b</sub></div><div class="val">${fmt(R.Qb, 0)} kN</div></div>`;
+    if (R.uplift) {
+      h += `<div class="stat up"><div class="lbl">Uplift, Q<sub>up</sub></div><div class="val">${fmt(R.Qup, 0)} kN</div></div>
+            <div class="stat up"><div class="lbl">Allowable uplift</div><div class="val">${fmt(R.Qupall, 0)} kN</div></div>
+            <div class="stat" style="grid-column:1/-1"><div class="lbl">Buoyant pile weight, W′<sub>p</sub></div><div class="val" style="font-size:15px">${fmt(R.Wp, 1)} kN <span class="hint">· ${fmt(R.eta, 2)}·Q<sub>s</sub> = ${fmt(R.eta * R.Qs, 0)} kN</span></div></div>`;
+    }
+    h += `</div><p class="hint" style="margin:10px 0 0">Perimeter ${fmt(R.per, 3)} m · tip area ${fmt(R.A, 4)} m²</p>`;
+    $('summaryBody').innerHTML = h;
+  }
+
+  function renderDetail(R) {
+    $('skinBody').innerHTML = R.rows.map(r => `<tr data-i="${r.i}">
+        <td class="mono">${fmt(r.top, 2)} – ${fmt(r.bottom, 2)}</td>
+        <td><span class="swatch ${r.type}"></span>${r.method}${r.override ? ' <span class="hint">(override)</span>' : ''}${r.capped ? ' <span class="hint">(capped)</span>' : ''}</td>
+        <td class="num">${fmt(r.sv)}</td><td class="num">${r.coef}</td><td class="num">${fmt(r.fs, 1)}</td>
+        <td class="num"><b>${fmt(r.qs, 1)}</b></td><td class="num">${fmt(R.Qu > 0 ? r.qs / R.Qu * 100 : 0, 0)}%</td></tr>`).join('') +
+      `<tr><td></td><td><b>Total shaft</b></td><td></td><td></td><td></td><td class="num"><b>${fmt(R.Qs, 1)}</b></td><td class="num">${fmt(R.Qu > 0 ? R.Qs / R.Qu * 100 : 0, 0)}%</td></tr>`;
+    const t = R.tip;
+    let s = `Tip at ${fmt(R.L, 2)} m, in layer ${t.layer + 1}. σ′<sub>v,tip</sub> = ${fmt(t.svTip)} kPa.<br>${t.text}`;
+    if (t.type === 'sand') {
+      s += `<br>q<sub>b</sub> = N<sub>q</sub>·σ′<sub>v</sub> = ${fmt(t.qbCalc, 0)} kPa`;
+      if (t.qLim !== undefined) s += `; Meyerhof limit 0.5·p<sub>a</sub>·N<sub>q</sub>·tanφ′ = ${fmt(t.qLim, 0)} kPa`;
+    }
+    s += `<br><b>q<sub>b</sub> = ${fmt(t.qb, 0)} kPa</b>${t.govern ? `<span class="gov">${t.govern} governs</span>` : ''} → Q<sub>b</sub> = q<sub>b</sub>·A = <b>${fmt(R.Qb, 1)} kN</b>`;
+    $('tipBox').innerHTML = s;
+  }
+
+  /* ---------------- Profile sketch (SVG) ---------------- */
+  const svg = $('profileSvg');
+  function drawProfile(R) {
+    // Use whatever layers are currently drawable, even if inputs are incomplete.
+    const Ls = []; let top = 0;
+    layers.forEach((l, i) => { const b = num(l.bottom); if (b > top) { Ls.push({ i, top, bottom: b, type: l.type, su: l.su, phi: l.phi }); top = b; } });
+    const L = num(S.pileLength), zw = num(S.gwDepth), D = num(S.pileDiameter);
+    const W = 300, H = 460, x0 = 34, x1 = 292, y0 = 14, y1 = H - 14;
+    const zMax = Math.max(top, L > 0 ? L * 1.08 : 0, 1);
+    const y = z => y0 + (z / zMax) * (y1 - y0);
+    let g = '';
+    if (!Ls.length && !(L > 0)) {
+      svg.innerHTML = `<text x="150" y="230" text-anchor="middle" font-size="12" fill="#94a3b8">Profile appears as you add layers</text>`;
+      return;
+    }
+    const qsBy = {};
+    if (R) R.rows.forEach(r => { qsBy[r.i] = r; });
+    Ls.forEach(l => {
+      const clay = l.type === 'clay', h = y(l.bottom) - y(l.top);
+      const lbl = clay ? `Clay · Su ${l.su || '?'} kPa` : `Sand · φ′ ${l.phi || '?'}°`;
+      const q = qsBy[l.i] ? `Qs ${fmt(qsBy[l.i].qs, 0)} kN` : '';
+      g += `<g class="lyr" data-i="${l.i}"><rect x="${x0}" y="${y(l.top)}" width="${x1 - x0}" height="${h}" fill="${clay ? '#f3e6d8' : '#fbf1d3'}" stroke="${clay ? '#c9a27e' : '#e9c96b'}" stroke-width="1"/>`;
+      if (h > 14) g += `<text x="${x1 - 6}" y="${y(l.top) + Math.min(h / 2, 16) + 4}" text-anchor="end" font-size="10.5" fill="#57534e" font-weight="600">${esc(lbl)}</text>`;
+      if (h > 30 && q) g += `<text x="${x1 - 6}" y="${y(l.top) + Math.min(h / 2, 16) + 18}" text-anchor="end" font-size="10.5" fill="#0369a1">${q}</text>`;
+      g += `</g>`;
+    });
+    // depth ticks
+    const step = [1, 2, 5, 10, 20, 50].find(s => zMax / s <= 10) || 100;
+    for (let z = 0; z <= zMax + 1e-9; z += step) {
+      g += `<line x1="${x0 - 4}" x2="${x0}" y1="${y(z)}" y2="${y(z)}" stroke="#94a3b8"/><text x="${x0 - 7}" y="${y(z) + 3.5}" text-anchor="end" font-size="10" fill="#64748b">${z}</text>`;
+    }
+    g += `<text x="10" y="${(y0 + y1) / 2}" font-size="10" fill="#64748b" transform="rotate(-90 10 ${(y0 + y1) / 2})" text-anchor="middle">Depth (m)</text>`;
+    // water table
+    if (zw >= 0 && zw <= zMax) {
+      g += `<line x1="${x0}" x2="${x1}" y1="${y(zw)}" y2="${y(zw)}" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <path d="M${x0 + 6} ${y(zw) - 9} l6 8 l6 -8 z" fill="#0ea5e9"/><text x="${x0 + 30}" y="${y(zw) + 12}" font-size="10" fill="#0369a1" font-weight="600">GWT ${fmt(zw, 1)} m</text>`;
+    }
+    // pile
+    if (L > 0) {
+      const pw = Math.max(10, Math.min(34, (D > 0 ? D : 0.5) * 30)), cx = 130;
+      g += `<rect x="${cx - pw / 2}" y="${y(0) - 6}" width="${pw}" height="${y(L) - y(0) + 6}" fill="#475569" rx="1.5"/>
+            <rect x="${cx - pw / 2 - 5}" y="${y(0) - 10}" width="${pw + 10}" height="6" fill="#334155" rx="1"/>
+            <line x1="${cx + pw / 2 + 4}" x2="${cx + pw / 2 + 12}" y1="${y(L)}" y2="${y(L)}" stroke="#334155"/>
+            <text x="${cx + pw / 2 + 14}" y="${y(L) + 3.5}" font-size="10" fill="#334155" font-weight="600">L = ${fmt(L, 1)} m</text>`;
+      if (R) {
+        g += `<path d="M${cx} ${y(L) + 22} v-14 m-5 5 l5 -5 l5 5" stroke="#059669" stroke-width="2" fill="none"/>
+              <text x="${cx}" y="${Math.min(y(L) + 34, H - 2)}" text-anchor="middle" font-size="10" fill="#059669" font-weight="700">Qb ${fmt(R.Qb, 0)} kN</text>`;
+      }
+    }
+    svg.innerHTML = g;
+  }
+
+  // Cross-highlighting: hovering a layer row or result row highlights the sketch.
+  function hl(i) {
+    svg.querySelectorAll('.lyr').forEach(el => el.classList.toggle('hl', el.dataset.i === String(i)));
+    document.querySelectorAll('#layersBody tr, #skinBody tr').forEach(tr => tr.classList.toggle('hl', tr.dataset.i === String(i)));
+  }
+  ['layersBody', 'skinBody'].forEach(id => {
+    $(id).addEventListener('mouseover', e => { const tr = e.target.closest('tr[data-i]'); if (tr) hl(tr.dataset.i); });
+    $(id).addEventListener('mouseleave', () => hl(null));
+  });
+  svg.addEventListener('mouseover', e => { const g = e.target.closest('.lyr'); hl(g ? g.dataset.i : null); });
+  svg.addEventListener('mouseleave', () => hl(null));
+
+  /* ---------------- Chart ---------------- */
+  function drawChart(R) {
+    const box = $('capacityChart').parentElement;
+    if (typeof Chart === 'undefined') {
+      box.innerHTML = '<div class="chart-off">Chart unavailable: the chart library could not be loaded (are you offline?). All numerical results above are still valid.</div>';
+      return;
+    }
+    const fsData = [], qData = [{ x: 0, y: 0 }];
+    let cum = 0;
+    R.rows.forEach(r => {
+      fsData.push({ x: r.fs, y: r.top }, { x: r.fs, y: r.bottom });
+      cum += r.qs; qData.push({ x: cum, y: r.bottom });
+    });
+    const tipData = [{ x: R.Qs, y: R.L }, { x: R.Qu, y: R.L }];
+    if (chart) {
+      chart.data.datasets[0].data = qData;
+      chart.data.datasets[1].data = fsData;
+      chart.data.datasets[2].data = tipData;
+      chart.options.scales.y.max = Math.ceil(R.L * 1.1);
+      chart.update('none');
+      return;
+    }
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    Chart.defaults.color = '#475569';
+    chart = new Chart($('capacityChart'), {
+      type: 'scatter',
+      data: { datasets: [
+        { label: 'Cumulative shaft resistance Qs(z) (kN)', data: qData, borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,.10)', borderWidth: 2.5, fill: true, showLine: true, pointRadius: 3, xAxisID: 'x' },
+        { label: 'Unit shaft friction fs (kPa)', data: fsData, borderColor: '#d97706', borderWidth: 2, showLine: true, pointRadius: 0, xAxisID: 'x2' },
+        { label: 'End bearing Qb added at tip → Qu (kN)', data: tipData, borderColor: '#059669', backgroundColor: '#059669', borderWidth: 3, borderDash: [6, 4], showLine: true, pointRadius: 4, xAxisID: 'x' }
+      ] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+        interaction: { mode: 'nearest', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'line', boxWidth: 24 } },
+          tooltip: { callbacks: { label: c => `${c.dataset.label.split(' (')[0]}: ${fmt(c.parsed.x, 1)} at ${fmt(c.parsed.y, 2)} m` } }
+        },
+        scales: {
+          y: { type: 'linear', reverse: true, min: 0, max: Math.ceil(R.L * 1.1), title: { display: true, text: 'Depth (m)' }, grid: { color: '#e8edf3' } },
+          x: { type: 'linear', position: 'bottom', min: 0, title: { display: true, text: 'Axial resistance (kN)' }, grid: { color: '#e8edf3' } },
+          x2: { type: 'linear', position: 'top', min: 0, title: { display: true, text: 'Unit shaft friction fs (kPa)' }, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
+  }
+
+  /* ---------------- Actions ---------------- */
+  $('exampleBtn').addEventListener('click', () => {
+    S = Object.assign({}, EXAMPLE.fields);
+    layers = EXAMPLE.layers.map(l => Object.assign({}, l));
+    loadFields(); renderLayers(); schedule(true);
+  });
+  $('resetBtn').addEventListener('click', () => {
+    if (!isPristine() && !confirm('Clear all inputs?')) return;
+    S = Object.assign({}, DEFAULTS);
+    layers = [EMPTY_LAYER()];
+    loadFields(); renderLayers(); schedule(true);
+  });
+  $('printBtn').addEventListener('click', () => window.print());
+  $('csvBtn').addEventListener('click', () => {
+    if (!last) return;
+    const R = last, q = v => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [
+      ['Pile Capacity Estimator - Sam Asiedu'], [],
+      ['Pile length L (m)', R.L], ['Diameter/width D (m)', R.D], ['Shape', S.pileShape], ['Installation', S.pileInstall],
+      ['Water table (m)', R.zw], ['Clay method', S.methodClay], ['Sand tip method', S.methodTip], [],
+      ['Top (m)', 'Bottom (m)', 'Soil', 'Method', 'Coefficient', "sigma'v mid (kPa)", 'fs (kPa)', 'Qs (kN)'],
+      ...R.rows.map(r => [r.top, r.bottom, r.type, r.method, r.coef.replace(/[αβλ] = /, ''), r.sv.toFixed(2), r.fs.toFixed(2), r.qs.toFixed(2)]),
+      [],
+      ["Tip sigma'v (kPa)", R.tip.svTip.toFixed(2)], [R.tip.Nlabel, R.tip.N.toFixed(2)], ['qb (kPa)', R.tip.qb.toFixed(2)],
+      ['Qs (kN)', R.Qs.toFixed(2)], ['Qb (kN)', R.Qb.toFixed(2)], ['Qu (kN)', R.Qu.toFixed(2)],
+      ['FS compression', R.FSc], ['Q allowable (kN)', R.Qall.toFixed(2)]
+    ];
+    if (R.uplift) lines.push(["Buoyant pile weight W'p (kN)", R.Wp.toFixed(2)], ['Qup (kN)', R.Qup.toFixed(2)], ['FS uplift', R.FSu], ['Qup allowable (kN)', R.Qupall.toFixed(2)]);
+    const csv = lines.map(r => r.map(q).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'pile_capacity_estimator.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  /* ---------------- Start ---------------- */
+  loadFields();
+  renderLayers();
+  update();
+})();
+</script>
+</body>
+</html>
