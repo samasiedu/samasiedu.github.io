@@ -274,6 +274,14 @@
     .proj p { font-size: 0.9rem; }
     .proj-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.6rem; }
     .proj-tools span { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0.1rem 0.45rem; }
+    .proj { position: relative; }
+    .proj-open {
+      align-self: flex-start; margin-top: 0.4rem; font-size: 0.85rem; font-weight: 600;
+      color: var(--accent); text-decoration: none;
+    }
+    .proj-open::after { content: ''; position: absolute; inset: 0; border-radius: 14px; } /* whole card is clickable */
+    .proj-open:focus-visible { outline: none; }
+    .proj:has(.proj-open:focus-visible) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
     /* ============ SKILLS ============ */
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -638,12 +646,21 @@
 
       <div class="filters reveal" role="group" aria-label="Filter projects">
         <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="tools">Tools</button>
         <button class="chip" data-filter="research">Research</button>
         <button class="chip" data-filter="field">Field</button>
         <button class="chip" data-filter="outreach">Outreach</button>
       </div>
 
       <div class="proj-grid">
+        <article class="proj reveal" data-cat="tools">
+          <div class="proj-top"><span class="proj-year">2026</span><span class="tag">Web tool</span></div>
+          <h3>Pile Capacity Estimator</h3>
+          <p>Interactive calculator for the ultimate and allowable axial capacity of a single pile in layered soil. Alpha, Lambda and Beta shaft friction, Meyerhof end bearing, uplift, a live soil-profile sketch and CSV export. Runs entirely in the browser.</p>
+          <div class="proj-tools"><span>JavaScript</span><span>Chart.js</span><span>Foundation design</span></div>
+          <a class="proj-open" href="pile-capacity-estimator/" target="_blank" rel="noopener">Open the tool &rarr;</a>
+        </article>
+
         <article class="proj reveal" data-cat="research">
           <div class="proj-top"><span class="proj-year">2023 to 2024</span><span class="tag">Thesis</span></div>
           <h3>Bayesian Belief Network for concrete strength variability</h3>
